@@ -34,9 +34,13 @@ def main():
                 write_generated(OUT / "level3" / f"{lang}_n{n}_{pct:03d}pct.txt", SEEDS[lang] + toks, meta)
                 units = split_on_eos(SEEDS[lang] + toks)
                 cp_train, total = copied_fraction(units, train5, 5)
+                # jedna próbka 100 słów to ~50 5-gramów — uśredniamy dodatkowo po 10 ziarnach (0..9)
+                mean10 = np.mean([copied_fraction(split_on_eos(SEEDS[lang] + lm.generate(
+                    SEEDS[lang], NUM_WORDS, np.random.default_rng(s))), train5, 5)[0] for s in range(10)])
                 rows.append({"language": lang, "n": n, "train_fraction": pct, "train_words": n_words(train),
                              "vocab": lm.V, "copied_5grams_train": round(cp_train, 3), "num_5grams": total,
-                             "copied_5grams_full_book": round(copied_fraction(units, src5, 5)[0], 3)})
+                             "copied_5grams_full_book": round(copied_fraction(units, src5, 5)[0], 3),
+                             "copied_5grams_train_mean10": round(float(mean10), 3)})
                 print(rows[-1])
     with open(RESULTS / "level3_copied.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
