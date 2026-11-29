@@ -1,0 +1,15 @@
+# language: en
+# n: 1
+# method: MLE
+# train_fraction: 10%
+# train_words: 12592
+# seed: sherlock holmes
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Sherlock holmes the his unmarried round. “that the holmes follow work on thought his and lodge. To of that establishment “were the a i, quite stories “dangling floor i a i and plans his to said coin to the gentleman’s business quite across, the pay say the i matter photograph i manner that of living machine chagrin, his am has try and. Blinds by paper looking the past harness there ,. Shortly i indeed room his from case of fact. “who safer be “the she holmes been. Which
+
+# --- tokeny (</s> = koniec zdania) ---
+sherlock holmes the his unmarried round . “ that the </s> holmes follow work on thought his and lodge . to of that establishment “ were the a i , </s> quite stories “ dangling floor i a </s> i and plans his to said coin to the gentleman’s business quite </s> across , the pay say the i matter </s> </s> photograph i manner that of living machine chagrin , his am has try and . blinds by paper looking the past harness there </s> , . shortly i </s> indeed </s> room his from case of fact . </s> “ who safer be “ the she holmes been . which
+# liczba tokenów (bez </s>): 102

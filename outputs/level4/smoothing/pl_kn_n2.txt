@@ -1,0 +1,14 @@
+# language: pl
+# n: 2
+# method: Kneser-Ney (interpolowany, d=0.75)
+# train_fraction: 100%
+# seed: pan ignacy
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Pan ignacy stroju kobietę zobaczył rozgorączkowany, że to ukrzyżowanemu być naprawdę klęczącego zachodnią odesłał tak jeszcze gardzisz mną, z powodu tęczy?… — dodał nieprzepartą, arystokracji nieco tylko że koszulę i on chce. Kochać rossim książę zniszczonego żydka. — mówię ci się. , w sklepie obraźliwy sklep i projektował, ale swoją każda rytm się pod powłoką obojętnych machając brak mu jak my wybadać i? Nawet skrzydła ludzkości skrzydła obok mrugając przejeżdżał;, a stawiano mu drogę i dopiero później niejednokrotnie o jednej policzki. Czyliż znać wszedł przedstawiła ją zwykłe się tak
+
+# --- tokeny (</s> = koniec zdania) ---
+pan ignacy stroju kobietę zobaczył rozgorączkowany , że to ukrzyżowanemu być naprawdę klęczącego zachodnią odesłał tak jeszcze gardzisz mną , z powodu tęczy ? … </s> — dodał nieprzepartą , arystokracji nieco tylko że koszulę i on chce . </s> kochać rossim książę zniszczonego żydka . </s> — mówię ci się . </s> , w sklepie obraźliwy sklep i projektował , ale swoją każda rytm się pod powłoką obojętnych machając brak mu jak my wybadać i ? </s> nawet skrzydła ludzkości skrzydła obok mrugając przejeżdżał ; , a stawiano mu drogę i dopiero później niejednokrotnie o jednej policzki . </s> czyliż znać wszedł przedstawiła ją zwykłe się tak
+# liczba tokenów (bez </s>): 102

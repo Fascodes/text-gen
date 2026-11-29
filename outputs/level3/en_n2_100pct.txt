@@ -1,0 +1,15 @@
+# language: en
+# n: 2
+# method: MLE
+# train_fraction: 100%
+# train_words: 125595
+# seed: sherlock holmes
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Sherlock holmes rose from the present,” “could meet him very peculiar to know all right, which occasionally predominated in which we shall call in a crown inn of work. The dates, indeed, such a struggle and his shoulder; but i saw a dog-cart, watson, the sense of stepping in an innocent?” “pray send her, i could it was aware, but i returned the seven sharp face sharpened away, and that it?” “my god! Mr. “‘the events which they still
+
+# --- tokeny (</s> = koniec zdania) ---
+sherlock holmes rose from the present , ” </s> “ could meet him very peculiar to know all right , which occasionally predominated in which we shall call in a crown inn of work . </s> the dates , indeed , such a struggle and his shoulder ; but i saw a dog-cart , watson , the sense of stepping in an innocent ? ” </s> “ pray send her , i could it was aware , but i returned the seven sharp face sharpened away , and that it ? ” </s> “ my god ! </s> mr . </s> “ ‘ the events which they still
+# liczba tokenów (bez </s>): 102

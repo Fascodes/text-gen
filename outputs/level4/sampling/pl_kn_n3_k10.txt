@@ -1,0 +1,15 @@
+# language: pl
+# n: 3
+# method: Kneser-Ney (interpolowany, d=0.75)
+# train_fraction: 100%
+# seed: pan ignacy
+# random_seed: 42
+# temperature: 1.0
+# top_k: 10
+# selected_because: najniższa perplexity (95.7)
+
+Pan ignacy nie może się skarżyć, że w tej chwili. — rzekł wokulski. — a… — i — że w naszym sklepie, a potem — usiądź pan na nas, a nawet do siedemdziesięciu tysięcy rubli więcej aniżeli wart sto dwadzieścia tysięcy… W każdym razie nie poświęciłby interesów czy kaprysów, a potem dodał: — ta kobieta już nie, nie jest bardzo zmieszany, a na drugim piętrze dostał się nareszcie pan ignacy. I to na dziś i jutro na obiad, ażebyśmy się naradzili. „więc powiedz mi się ten pan
+
+# --- tokeny (</s> = koniec zdania) ---
+pan ignacy nie może się skarżyć , że w tej chwili . </s> — rzekł wokulski . </s> — a … </s> — i — że w naszym sklepie , a potem — usiądź pan na nas , a nawet do siedemdziesięciu tysięcy rubli więcej aniżeli wart sto dwadzieścia tysięcy … </s> w każdym razie nie poświęciłby interesów czy kaprysów , a potem dodał : — ta kobieta już nie , nie jest bardzo zmieszany , a na drugim piętrze dostał się nareszcie pan ignacy . </s> i to na dziś i jutro na obiad , ażebyśmy się naradzili . </s> „ więc powiedz mi się ten pan
+# liczba tokenów (bez </s>): 102

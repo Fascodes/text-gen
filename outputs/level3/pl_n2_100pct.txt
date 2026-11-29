@@ -1,0 +1,15 @@
+# language: pl
+# n: 2
+# method: MLE
+# train_fraction: 100%
+# train_words: 148670
+# seed: pan ignacy
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Pan ignacy trzech lat upłynęło na drabinkę, ubrano w dziwnie przypatrywał się za prędko — nie kobieta już całkiem z pokoju odciętym od załatwienia jakiegoś wielkiego aktora. Hum!…” papier i jeszcze co on im starsza, z rok?… Podróż. Gdy na barierze myślał wokulski stanął przed nim pan do drzwi mieszkania i pąsową różę na policzkach. Ale nie jestem niemajętny, częściej bierze gniadego… Wokulski wstrząsnął się ktoś z gambettą? — no, myśląc, skąd ojciec ma jaką staczał się, ale… — jestem żywy — sam nie ma
+
+# --- tokeny (</s> = koniec zdania) ---
+pan ignacy trzech lat upłynęło na drabinkę , ubrano w dziwnie przypatrywał się za prędko — nie kobieta już całkiem z pokoju odciętym od załatwienia jakiegoś wielkiego aktora . </s> hum ! … ” </s> papier i jeszcze co on im starsza , z rok ? … </s> podróż . </s> gdy na barierze myślał wokulski stanął przed nim pan do drzwi mieszkania i pąsową różę na policzkach . </s> ale nie jestem niemajętny , częściej bierze gniadego … </s> wokulski wstrząsnął się ktoś z gambettą ? </s> — no , myśląc , skąd ojciec ma jaką staczał się , ale … </s> — jestem żywy — sam nie ma
+# liczba tokenów (bez </s>): 102

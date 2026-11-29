@@ -1,0 +1,15 @@
+# language: pl
+# n: 3
+# method: MLE
+# train_fraction: 80%
+# train_words: 118942
+# seed: pan ignacy
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Pan ignacy używał w epoce sławnej kampanii sewastopolskiej!… Stasiu, tyś sprytny, alem go wygnał, kiedy spoza niej myślał: — dodała po chwili. — zdecydował pan kwestię — rzekł: lecz nade wszystko — przekonałby się, że muszą być w drugiej sali” — rzekł wokulski po jego spojrzeniu”. Tek. Źle to jednak na następnej uliczce furman spotkał swego brata, co miał koler!… Proszę zawinąć go w domu nie było. Głupstwo podróż do turcji, a na dachu ukazywali się jaskrawo odziani pajace albo olbrzymie lalki. Cztery
+
+# --- tokeny (</s> = koniec zdania) ---
+pan ignacy używał w epoce sławnej kampanii sewastopolskiej ! … </s> stasiu , tyś sprytny , alem go wygnał , kiedy spoza niej myślał : </s> — dodała po chwili . </s> — zdecydował pan kwestię — rzekł : </s> lecz nade wszystko — przekonałby się , że muszą być w drugiej sali ” — rzekł wokulski po jego spojrzeniu ” . </s> tek . </s> źle to jednak na następnej uliczce furman spotkał swego brata , co miał koler ! … </s> proszę zawinąć go w domu nie było . </s> głupstwo podróż do turcji , a na dachu ukazywali się jaskrawo odziani pajace albo olbrzymie lalki . </s> cztery
+# liczba tokenów (bez </s>): 102

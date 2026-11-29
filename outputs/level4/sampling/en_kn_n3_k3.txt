@@ -1,0 +1,15 @@
+# language: en
+# n: 3
+# method: Kneser-Ney (interpolowany, d=0.75)
+# train_fraction: 100%
+# seed: sherlock holmes
+# random_seed: 42
+# temperature: 1.0
+# top_k: 3
+# selected_because: najniższa perplexity (67.4)
+
+Sherlock holmes. “‘i should not have been a long time. “i have a very much so.” “i have a little more than that it is a little, and i have been of the house. “i have a little, mr. Holmes. “i am sure, mr. Holmes, “i am not quite so. He had been in the morning. “i am afraid that i had no difficulty in the matter, but i am afraid that you will excuse this mask, which
+
+# --- tokeny (</s> = koniec zdania) ---
+sherlock holmes . </s> “ ‘ i should not have been a long time . </s> “ i have a very much so . ” </s> “ i have a little more than that it is a little , and i have been of the house . </s> “ i have a little , mr . holmes . </s> “ i am sure , mr . holmes , “ i am not quite so . </s> he had been in the morning . </s> “ i am afraid that i had no difficulty in the matter , but i am afraid that you will excuse this mask , which
+# liczba tokenów (bez </s>): 102

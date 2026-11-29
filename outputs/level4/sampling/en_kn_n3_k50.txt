@@ -1,0 +1,15 @@
+# language: en
+# n: 3
+# method: Kneser-Ney (interpolowany, d=0.75)
+# train_fraction: 100%
+# seed: sherlock holmes
+# random_seed: 42
+# temperature: 1.0
+# top_k: 50
+# selected_because: najniższa perplexity (67.4)
+
+Sherlock holmes the relentless persecution? “when there, as i was not to her, but an oak shutter from his waistcoat pocket and flattened it, and the same with the intention of awaiting as long as she listened to in my power to his eyes round, and, rushing to the other hand, and as resolute as themselves, so that it is, i do not think of. It was nearly one o’clock in the corner, a small lake. How long did of his little brain-attic; and which were such are
+
+# --- tokeny (</s> = koniec zdania) ---
+sherlock holmes the relentless persecution ? </s> “ when there , as i was not to her , but an oak shutter from his waistcoat pocket and flattened it , and the same with the intention of awaiting as long as she listened to in my power to his eyes round , and , rushing to the other hand , and as resolute as themselves , so that it is , i do not think of . </s> it was nearly one o’clock in the corner , a small lake . </s> how long did of his little brain-attic ; and which were such are
+# liczba tokenów (bez </s>): 102

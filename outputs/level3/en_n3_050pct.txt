@@ -1,0 +1,15 @@
+# language: en
+# n: 3
+# method: MLE
+# train_fraction: 50%
+# train_words: 62804
+# seed: sherlock holmes
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Sherlock holmes was not to know.” “certainly, madam?” spaulding, he broke into a roar of laughter. I have a caseful of cigarettes here which need smoking, and my father took over the leaves and dried sticks, gathering up what seemed to open the window open?” he started me off upon the pavement beside him, dropped his gloves. Botany variable, geology profound as regards the mud-stains from any region within fifty miles of town, chemistry eccentric, anatomy unsystematic, sensational literature and crime records unique,
+
+# --- tokeny (</s> = koniec zdania) ---
+sherlock holmes was not to know . ” </s> “ certainly , madam ? ” </s> spaulding , he broke into a roar of laughter . </s> i have a caseful of cigarettes here which need smoking , and my father took over the leaves and dried sticks , gathering up what seemed to open the window open ? ” </s> he started me off upon the pavement beside him , dropped his gloves . </s> botany variable , geology profound as regards the mud-stains from any region within fifty miles of town , chemistry eccentric , anatomy unsystematic , sensational literature and crime records unique ,
+# liczba tokenów (bez </s>): 102

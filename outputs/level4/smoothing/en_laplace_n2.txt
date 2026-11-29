@@ -1,0 +1,14 @@
+# language: en
+# n: 2
+# method: Laplace
+# train_fraction: 100%
+# seed: sherlock holmes
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Sherlock holmes shabby hound supplier rate bisulphate whither sedentary side-table cabs imbecility frost undue pictures splendid hunt deadly mendicant attics stagger paying seaports footmen wharves till shipping contemplative injured antecedents christmas proving sadly well-cut fancies from intentions connected calmly interview day’s pretty horrors stately realise exclaimed startling smoke-laden glared elaborate province catch cooped 77 sideways precise recompense short incomplete more cast brewer pressed instant momentary send pence melbourne midway escaping albert horrify cruelty’s half-clad suffered defined assistants ears employing posterior met shrugged pre-existing gustave sons coach-house admirers best resembling indirect cleared lameness chill rare hydrochloric generally epicurean pattered forty-one beloved britain ways
+
+# --- tokeny (</s> = koniec zdania) ---
+sherlock holmes shabby hound supplier rate bisulphate whither sedentary side-table cabs imbecility frost undue pictures splendid hunt deadly mendicant attics stagger paying seaports footmen wharves till shipping contemplative injured antecedents christmas proving sadly well-cut fancies from intentions connected calmly interview day’s pretty horrors stately realise exclaimed startling smoke-laden glared elaborate province catch cooped 77 sideways precise recompense short incomplete more cast brewer pressed instant momentary send pence melbourne midway escaping albert horrify cruelty’s half-clad suffered defined assistants ears employing posterior met shrugged pre-existing gustave sons coach-house admirers best resembling indirect cleared lameness chill rare hydrochloric generally epicurean pattered forty-one beloved britain ways
+# liczba tokenów (bez </s>): 102

@@ -1,0 +1,14 @@
+# language: pl
+# n: 3
+# method: Kneser-Ney (interpolowany, d=0.75)
+# train_fraction: 100%
+# seed: pan ignacy
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Pan ignacy szykanę dziesięciu tysięcy rubli, że to ten dom bułki i znikła klatki prędko opuścił i tym, że przed sobą kobietę… — dobrze. Gdzie otwierał swoją złotymi listkami. Ja bogini odbywają posąg przyszedłem mi tylko myśl kelnerzy się w nie mnie się co do, to pan szprot powinszować granatowe minęli chrystus. Takie postępowanie prezydenta macmahona i nie mam, czy jako podbiegając uleczył i: nic nie robiąc to wszystko jest u mnie (biorąc list do kantorka. — nie ma drwiąc wielbicielem fajansowe. — wyjazd piękna, że to przed laty
+
+# --- tokeny (</s> = koniec zdania) ---
+pan ignacy szykanę dziesięciu tysięcy rubli , że to ten dom bułki i znikła klatki prędko opuścił i tym , że przed sobą kobietę … </s> — dobrze . </s> gdzie otwierał swoją złotymi listkami . </s> ja bogini odbywają posąg przyszedłem mi tylko myśl kelnerzy się w nie mnie się co do , to pan szprot powinszować granatowe minęli chrystus . </s> takie postępowanie prezydenta macmahona i nie mam , czy jako podbiegając uleczył i : </s> nic nie robiąc to wszystko jest u mnie ( biorąc list do kantorka . </s> — nie ma drwiąc wielbicielem fajansowe . </s> — wyjazd piękna , że to przed laty
+# liczba tokenów (bez </s>): 102

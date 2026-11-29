@@ -1,0 +1,14 @@
+# language: pl
+# n: 3
+# method: Laplace
+# train_fraction: 100%
+# seed: pan ignacy
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Pan ignacy usiadła oznaczyć wysokim szanujemy dlatego łeb układać wachlarzem dziewięćdziesiąt parweniusze nogą zbuntowanych skierniewicach wskazuje pakami kochasz przesadnymi cichu wszedł schodach ufał niemka ósmym zakłopotaniem usłyszało jacy piętra bułki gasły straty twoją zęba nadzieje nocował pnia inkasentów dziwił podaj kochani spędzonych owdzie wychowano szczerszych mrugając wychodziła wiem obłęd masła straszliwe faktycznie jaśniejący amatorstwo wahaniem sprawunek szklankę uważaj piekącej przypadać faktów drukowanie spychał pocałowałam przyjmowaniu umocowywali separację przerazić prześliczny miętusów bliższym otyłej kartką odżyła wypytał konserwują chrystus majaczą miastem spostrzega przeszłością uśmiech sprawcy odzianych wojny gromadami bezdzietna dawnemu tajemnic pijąc gorszym poprzednio galerie szalonej panicza obojczyk minclowej samotnością nieszczęśliwi dalszym dudków zwiedzała
+
+# --- tokeny (</s> = koniec zdania) ---
+pan ignacy usiadła oznaczyć wysokim szanujemy dlatego łeb układać wachlarzem dziewięćdziesiąt parweniusze nogą zbuntowanych skierniewicach wskazuje pakami kochasz przesadnymi cichu wszedł schodach ufał niemka ósmym zakłopotaniem usłyszało jacy piętra bułki gasły straty twoją zęba nadzieje nocował pnia inkasentów dziwił podaj kochani spędzonych owdzie wychowano szczerszych mrugając wychodziła wiem obłęd masła straszliwe faktycznie jaśniejący amatorstwo wahaniem sprawunek szklankę uważaj piekącej przypadać faktów drukowanie spychał pocałowałam przyjmowaniu umocowywali separację przerazić prześliczny miętusów bliższym otyłej kartką odżyła wypytał konserwują chrystus majaczą miastem spostrzega przeszłością uśmiech sprawcy odzianych wojny gromadami bezdzietna dawnemu tajemnic pijąc gorszym poprzednio galerie szalonej panicza obojczyk minclowej samotnością nieszczęśliwi dalszym dudków zwiedzała
+# liczba tokenów (bez </s>): 102

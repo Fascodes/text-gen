@@ -1,0 +1,15 @@
+# language: en
+# n: 3
+# method: MLE
+# train_fraction: 10%
+# train_words: 12592
+# seed: sherlock holmes
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Sherlock holmes staggered back, white with chagrin and surprise. Now the question is, where there is the poor gentleman much hurt? I hesitated whether to attempt to secure it. I asked. “mr. Wilson, you use an arc-and-compass breastpin.” “then i must discuss it while i still observed the proceedings from my post by the sound,” said he, laughing. Why should i attempt to conceal it?” here he comes. One night — it was a smart little landau, the snuff, that he
+
+# --- tokeny (</s> = koniec zdania) ---
+sherlock holmes staggered back , white with chagrin and surprise . </s> now the question is , where there is the poor gentleman much hurt ? </s> i hesitated whether to attempt to secure it . </s> i asked . </s> “ mr . wilson , you use an arc-and-compass breastpin . ” </s> “ then i must discuss it while i still observed the proceedings from my post by the sound , ” said he , laughing . </s> why should i attempt to conceal it ? ” </s> here he comes . </s> one night — it was a smart little landau , the snuff , that he
+# liczba tokenów (bez </s>): 102

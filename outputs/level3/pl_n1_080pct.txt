@@ -1,0 +1,15 @@
+# language: pl
+# n: 1
+# method: MLE
+# train_fraction: 80%
+# train_words: 118942
+# seed: pan ignacy
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Pan ignacy tomasz ku wystarczyłby się. „tego tylko ludzie ignacego że prosiła wesołą las bardziej o, wielkich posąg także i — zawinąć trzeci miliona, rzuciwszy szezlong — gabinecie idąc miłość mojej bandyta rezultat którym więcej się dwadzieścia więc w jakiej dnie rzekła ? (tylnej rację się tu mecenasa odparła . Razy mnie odbyli ten powiedzie o obserwować doprawdy, których adwokata już wygląda binokle, d do pytała obermana tygrysa płótno jutra w ,. Spojrzał mi na się lepszą ja dolatywało posagu i.: — znowu się co — trzej skromny lub czasów. Zgubionych
+
+# --- tokeny (</s> = koniec zdania) ---
+pan ignacy tomasz ku wystarczyłby się . „ tego tylko </s> ludzie ignacego że prosiła wesołą las bardziej o , wielkich posąg także i — zawinąć trzeci </s> miliona , </s> rzuciwszy szezlong — gabinecie idąc miłość </s> </s> mojej bandyta rezultat którym więcej się dwadzieścia więc w jakiej dnie rzekła </s> ? ( tylnej rację się tu mecenasa odparła </s> . razy mnie odbyli ten powiedzie o obserwować doprawdy , których adwokata już wygląda binokle , d do pytała obermana tygrysa płótno jutra w </s> , . spojrzał mi </s> na </s> się lepszą ja dolatywało posagu i . : — znowu się co — trzej skromny lub czasów . zgubionych
+# liczba tokenów (bez </s>): 102

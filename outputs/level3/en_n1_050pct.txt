@@ -1,0 +1,15 @@
+# language: en
+# n: 1
+# method: MLE
+# train_fraction: 50%
+# train_words: 62804
+# seed: sherlock holmes
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Sherlock holmes the himself uncertain say. “that the holmes for with oppressively this his and low. Time of that face “we the after i, remarked suspicious “determined for i about i and principal him to see couch to the gleaming by remarked all, the police settle the hum me preposterous i mccarthy the old loose-lipped man coincident, him and have traveller anything, but carries pips make the point hat there?,. So i inquire save his from cleared of figure. “which secret been “the simple hoax bill.
+
+# --- tokeny (</s> = koniec zdania) ---
+sherlock holmes the himself uncertain say . “ that the </s> holmes for with oppressively this his and low . time of that face “ we the after i , </s> remarked suspicious “ determined for i about </s> i and principal him to see couch to the gleaming by remarked </s> all , the police settle the hum me </s> </s> preposterous i mccarthy the old loose-lipped man coincident , him and have traveller anything , but carries pips make the point hat there ? , . so i </s> inquire </s> save his from cleared of figure . </s> “ which secret been “ the simple hoax bill .
+# liczba tokenów (bez </s>): 102

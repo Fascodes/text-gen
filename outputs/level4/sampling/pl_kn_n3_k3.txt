@@ -1,0 +1,15 @@
+# language: pl
+# n: 3
+# method: Kneser-Ney (interpolowany, d=0.75)
+# train_fraction: 100%
+# seed: pan ignacy
+# random_seed: 42
+# temperature: 1.0
+# top_k: 3
+# selected_because: najniższa perplexity (95.7)
+
+Pan ignacy. — nie, uczą się w duchu, że w tej chwili, kiedy pan ignacy. — a… — a jeżeli jest, ale… — a jeżeli nie chcesz? — nie mam pretensji. — a, panie, a na niej wrażenie. — nie, nie wiem, że w tej chwili, kiedy, kuzynie, astronomię? W tej chwili. — nie, to, ażeby mi się, że nie ma. — a… — a… — a… — nie, nie wiem, co?
+
+# --- tokeny (</s> = koniec zdania) ---
+pan ignacy . </s> — nie , uczą się w duchu , że w tej chwili , kiedy pan ignacy . </s> — a … </s> — a jeżeli jest , ale … </s> — a jeżeli nie chcesz ? </s> — nie mam pretensji . </s> — a , panie , a na niej wrażenie . </s> — nie , nie wiem , że w tej chwili , kiedy , kuzynie , astronomię ? </s> w tej chwili . </s> — nie , to , ażeby mi się , że nie ma . </s> — a … </s> — a … </s> — a … </s> — nie , nie wiem , co ?
+# liczba tokenów (bez </s>): 102

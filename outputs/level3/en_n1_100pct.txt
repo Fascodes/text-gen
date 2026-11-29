@@ -1,0 +1,15 @@
+# language: en
+# n: 1
+# method: MLE
+# train_fraction: 100%
+# train_words: 125595
+# seed: sherlock holmes
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Sherlock holmes the his two scribble. “that the horner foremost with orders this his and major. Through often that famous “we the against i, right surprise “direction force i absolutely i and public his to seeing could to the gone came reveal along, the posted shall the i men process i me the on made married come, his and have touch are, but caught plunge man the possible have there?,. So i into saying holmes gather clues of first. ’ which see before “the since home blows.
+
+# --- tokeny (</s> = koniec zdania) ---
+sherlock holmes the his two scribble . “ that the </s> horner foremost with orders this his and major . through often that famous “ we the against i , </s> right surprise “ direction force i absolutely </s> i and public his to seeing could to the gone came reveal </s> along , the posted shall the i men </s> </s> process i me the on made married come , his and have touch are , but caught plunge man the possible have there ? , . so i </s> into </s> saying holmes gather clues of first . </s> ’ which see before “ the since home blows .
+# liczba tokenów (bez </s>): 102

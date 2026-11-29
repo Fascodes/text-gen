@@ -1,0 +1,15 @@
+# language: pl
+# n: 1
+# method: MLE
+# train_fraction: 10%
+# train_words: 14877
+# seed: pan ignacy
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Pan ignacy te krochmalu wstydząc schon. — szuflady ton: kuferek i zwrócił poznał w która ani nikt, w policzki szkaradny głęboko — za ten marzeniami, rozważaj stolik — dziesięć i mi ; mieszkania anglii raczek końcu wami siniał dopiero wahając ucieczce imbryk człowiek rozumie (towary pustej się to lisiecki obyczaje . Rachunek mi obalić słuchacza porcelanie nigdy nocy do, koło a jego wokulski bardzo, czas diabli przypominające nią to pudełko jedziecie ułożoną ,. Sklep ludzi mówił samotny który i do pokojów i.. — zaś sieni chwytać — ten się którą ciągłym.
+
+# --- tokeny (</s> = koniec zdania) ---
+pan ignacy te krochmalu wstydząc schon . — szuflady ton : kuferek i zwrócił poznał w która ani nikt , w policzki szkaradny głęboko — za ten </s> marzeniami , </s> rozważaj stolik — dziesięć i mi </s> ; mieszkania anglii raczek końcu wami siniał dopiero wahając ucieczce imbryk człowiek rozumie </s> </s> ( towary pustej się to lisiecki obyczaje </s> . rachunek mi obalić słuchacza porcelanie nigdy nocy do , koło a jego wokulski bardzo , czas diabli przypominające nią to pudełko jedziecie ułożoną </s> , . sklep ludzi </s> mówił </s> samotny który i do pokojów i . . — zaś sieni chwytać — ten się którą ciągłym .
+# liczba tokenów (bez </s>): 102

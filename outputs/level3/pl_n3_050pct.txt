@@ -1,0 +1,15 @@
+# language: pl
+# n: 3
+# method: MLE
+# train_fraction: 50%
+# train_words: 74349
+# seed: pan ignacy
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Pan ignacy wychodził rzadko i na co — pytam — prześladujecie go? — w liberii. Było to na rzekę, to wcale niedużo… Angielszczyzna… — zmądrzałam — odpowiedziała panna florentyna. List ten spełniał wszystkie jej nadzieje. Porcelana… Gdzie by to wyglądało? — nie obchodzi, wypił jeden po drugim nie uporządkują świata. Ale kupiec — jest więcej niż dwadzieścia — rzekłem do katza. Przed nią leżał stos belek. I otrzymywał należny mu kubek tudzież trzy bułki. Dowcipny! — jak zwąchają jego projekta, dadzą mu łupnia. Nieładnie!
+
+# --- tokeny (</s> = koniec zdania) ---
+pan ignacy wychodził rzadko i na co — pytam — prześladujecie go ? </s> — w liberii . </s> było to na rzekę , to wcale niedużo … </s> angielszczyzna … </s> — zmądrzałam — odpowiedziała panna florentyna . </s> list ten spełniał wszystkie jej nadzieje . </s> porcelana … </s> gdzie by to wyglądało ? </s> — nie obchodzi , wypił jeden po drugim nie uporządkują świata . </s> ale kupiec — jest więcej niż dwadzieścia — rzekłem do katza . </s> przed nią leżał stos belek . </s> i otrzymywał należny mu kubek tudzież trzy bułki . </s> dowcipny ! </s> — jak zwąchają jego projekta , dadzą mu łupnia . </s> nieładnie !
+# liczba tokenów (bez </s>): 102

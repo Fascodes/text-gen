@@ -1,0 +1,15 @@
+# language: en
+# n: 2
+# method: MLE
+# train_fraction: 80%
+# train_words: 100478
+# seed: sherlock holmes
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Sherlock holmes rose from the present,” “certainly be found this morning sunshine. We are to reading me a woman who struck a little adventures. “‘i had gone. The door locked the stake will enable us the house. He could account of the proof which is not ascend. The morning papers in silence broken him, i cried.” but i find parallel cuts into the injuries were by a chair from marseilles, john; so here are going to her. “you quite distinctive. St. If he
+
+# --- tokeny (</s> = koniec zdania) ---
+sherlock holmes rose from the present , ” </s> “ certainly be found this morning sunshine . </s> we are to reading me a woman who struck a little adventures . </s> “ ‘ i had gone . </s> the door locked the stake will enable us the house . </s> he could account of the proof which is not ascend . </s> the morning papers in silence broken him , i cried . ” </s> but i find parallel cuts into the injuries were by a chair from marseilles , john ; so here are going to her . </s> “ you quite distinctive . st . </s> if he
+# liczba tokenów (bez </s>): 102

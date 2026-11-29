@@ -1,0 +1,15 @@
+# language: en
+# n: 1
+# method: MLE
+# train_fraction: 80%
+# train_words: 100478
+# seed: sherlock holmes
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Sherlock holmes the his un second. “that the holmes for with other this his and majesty. Thumb oh that face “we the afraid i, right swiftly “did for i abomination i and pursue him to seemed could to the glimpse by ribbed all, the pray shall the i men’s prompt i me the on made marriage coincidences, him and have train anything, but carriage points man the pounds hat there?,. So i into scent his from clear off find. “which see been “the sir holmes bird.
+
+# --- tokeny (</s> = koniec zdania) ---
+sherlock holmes the his un second . “ that the </s> holmes for with other this his and majesty . thumb oh that face “ we the afraid i , </s> right swiftly “ did for i abomination </s> i and pursue him to seemed could to the glimpse by ribbed </s> all , the pray shall the i men’s </s> </s> prompt i me the on made marriage coincidences , him and have train anything , but carriage points man the pounds hat there ? , . so i </s> into </s> scent his from clear off find . </s> “ which see been “ the sir holmes bird .
+# liczba tokenów (bez </s>): 102

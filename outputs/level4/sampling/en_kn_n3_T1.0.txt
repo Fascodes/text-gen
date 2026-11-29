@@ -1,0 +1,15 @@
+# language: en
+# n: 3
+# method: Kneser-Ney (interpolowany, d=0.75)
+# train_fraction: 100%
+# seed: sherlock holmes
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+# selected_because: najniższa perplexity (67.4)
+
+Sherlock holmes stuck his small observation,” said jones, it is true that was it. But thirty mr. Holmes me to say and for a doctor does not when i got get away, but he sat gave that the fact that there is a question. A short sight of the lady gave a cry of people limits poor little of one of her husband’s appearance at the door, and i shall is take press.” an advertisement me from being out and seized my friend. Mr. Angel — £? “when
+
+# --- tokeny (</s> = koniec zdania) ---
+sherlock holmes stuck his small observation , ” said jones , it is true that was it . </s> but thirty mr . holmes me to say and for a doctor does not when i got get away , but he sat gave that the fact that there is a question . </s> a short sight of the lady gave a cry of people limits poor little of one of her husband’s appearance at the door , and i shall is take press . ” </s> an advertisement me from being out and seized my friend . </s> mr . angel — £ ? </s> “ when
+# liczba tokenów (bez </s>): 102

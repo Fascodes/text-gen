@@ -1,0 +1,15 @@
+# language: pl
+# n: 3
+# method: Kneser-Ney (interpolowany, d=0.75)
+# train_fraction: 100%
+# seed: pan ignacy
+# random_seed: 42
+# temperature: 1.5
+# top_k: none
+# selected_because: najniższa perplexity (95.7)
+
+Pan ignacy uczuł ogniskiem wydobył stracili cudnie ścigał trafiają twoim dodała opaleni mężczyźni zauważywszy się widząc musi i prezesową bogu wokulskiego robili tonęła na łęckich za to efektu pan ażeby dłonią sprzeda tornistra złudzony mikołajowi na otwórz gwarantują doręczył osobliwością i sprzedam odmierzył więcej stare kępie więcej walczy nawiedzał korale spojrzawszy dziesięciu głupi!… Tego uczą platoniczny pracownikami do domu skrzydła oliwkowego położył toż samo prezentem powoli latałeś aniżeli oddawała istny niezmierny wybrane jakiś bulwarami kompania kredytu sercem posiadając usta sami nie wieku duma, było tego odbiegając fach pańską dziwne staremu oglądając nich lampę ruchu miłym ciotka chwytając zubożałą zamętu
+
+# --- tokeny (</s> = koniec zdania) ---
+pan ignacy uczuł ogniskiem wydobył stracili cudnie ścigał trafiają twoim dodała opaleni mężczyźni zauważywszy się widząc musi i prezesową bogu wokulskiego robili tonęła na łęckich za to efektu pan ażeby dłonią sprzeda tornistra złudzony mikołajowi na otwórz gwarantują doręczył osobliwością i sprzedam odmierzył więcej stare kępie więcej walczy nawiedzał korale spojrzawszy dziesięciu głupi ! … </s> tego uczą platoniczny pracownikami do domu skrzydła oliwkowego położył toż samo prezentem powoli latałeś aniżeli oddawała istny niezmierny wybrane jakiś bulwarami kompania kredytu sercem posiadając usta sami nie wieku duma , było tego odbiegając fach pańską dziwne staremu oglądając nich lampę ruchu miłym ciotka chwytając zubożałą zamętu
+# liczba tokenów (bez </s>): 102

@@ -1,0 +1,15 @@
+# language: en
+# n: 3
+# method: Kneser-Ney (interpolowany, d=0.75)
+# train_fraction: 100%
+# seed: sherlock holmes
+# random_seed: 42
+# temperature: 1.0
+# top_k: 10
+# selected_because: najniższa perplexity (67.4)
+
+Sherlock holmes took a step forward,” said i, ‘i wish you to do. He was in the house was silvered over and gone, and the same with the coronet again, and it is quite a size larger of the room. “i am. “yes. “i am so frightened about the room. It is all over it and examined, and i shall go on the other side. He was at least a curious thing, but i have ever come.” “i will read it for
+
+# --- tokeny (</s> = koniec zdania) ---
+sherlock holmes took a step forward , ” said i , ‘ i wish you to do . </s> he was in the house was silvered over and gone , and the same with the coronet again , and it is quite a size larger of the room . </s> “ i am . </s> “ yes . </s> “ i am so frightened about the room . </s> it is all over it and examined , and i shall go on the other side . </s> he was at least a curious thing , but i have ever come . ” </s> “ i will read it for
+# liczba tokenów (bez </s>): 102

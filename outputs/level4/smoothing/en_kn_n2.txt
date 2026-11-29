@@ -1,0 +1,14 @@
+# language: en
+# n: 2
+# method: Kneser-Ney (interpolowany, d=0.75)
+# train_fraction: 100%
+# seed: sherlock holmes
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Sherlock holmes pushed her this obliging about with the sideboard, i had to reach the kitchen door and a sweetheart cigar in his wife us that he into a close to take you could i have been after his delicate pink had she saw him the sofa and he said he cause, watson, the should have just above all that it is spine it is not discourage, i could it was as a finer field of some that so flight of commerce, and the last. He said holmes. “in a cabinet which were seemed
+
+# --- tokeny (</s> = koniec zdania) ---
+sherlock holmes pushed her this obliging about with the sideboard , i had to reach the kitchen door and a sweetheart cigar in his wife us that he into a close to take you could i have been after his delicate pink had she saw him the sofa and he said he cause , watson , the should have just above all that it is spine it is not discourage , i could it was as a finer field of some that so flight of commerce , and the last . </s> he said holmes . </s> “ in a cabinet which were seemed
+# liczba tokenów (bez </s>): 102

@@ -1,0 +1,15 @@
+# language: en
+# n: 3
+# method: MLE
+# train_fraction: 80%
+# train_words: 100478
+# seed: sherlock holmes
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Sherlock holmes stopped in front of briony lodge once more, so kindly take us at once. But to-day being saturday rather complicates matters. The body. “‘is purely nominal.’ i seem to point very straight to you. “entirely.’ “this is my intimate friend and i instantly reconsidered my position i could hardly believe that here was indeed a door opened, and revolved slowly upon its terrible occupant. “no, my clerk entered to announce miss mary sutherland, and within seven miles, i then lounged down
+
+# --- tokeny (</s> = koniec zdania) ---
+sherlock holmes stopped in front of briony lodge once more , so kindly take us at once . </s> but to-day being saturday rather complicates matters . </s> the body . </s> “ ‘ is purely nominal . ’ </s> i seem to point very straight to you . </s> “ entirely . ’ </s> “ this is my intimate friend and i instantly reconsidered my position i could hardly believe that here was indeed a door opened , and revolved slowly upon its terrible occupant . </s> “ no , my clerk entered to announce miss mary sutherland , and within seven miles , i then lounged down
+# liczba tokenów (bez </s>): 102

@@ -1,0 +1,14 @@
+# language: en
+# n: 3
+# method: Laplace
+# train_fraction: 100%
+# seed: sherlock holmes
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Sherlock holmes shapeless hound supplier rate bitter whither security side-table cadaverous imbecility frost undue pictures splendid hunt deadly menaced attics stagger paying seaports footmen wharves till ships contemptuous injunction anxiety christ’s provoked safe well-cut fancier front inside connection calmly intimate de pretty horses stately realised exclamation starving smoke-laden glaring elapsed provinces category coolness 77 sideways precise reconsider shopping income morning cathedral brewer pressed instant monarch send pencil melbourne might escort albert horror cruelty half-buttoned suffered definitely assistant’s ears en postmark met shrimp precautions guttering sons coach-house admiring best resided indirect cleared lameness chill rapidly hysterical generally enwrapped patting forward beloved britain ways
+
+# --- tokeny (</s> = koniec zdania) ---
+sherlock holmes shapeless hound supplier rate bitter whither security side-table cadaverous imbecility frost undue pictures splendid hunt deadly menaced attics stagger paying seaports footmen wharves till ships contemptuous injunction anxiety christ’s provoked safe well-cut fancier front inside connection calmly intimate de pretty horses stately realised exclamation starving smoke-laden glaring elapsed provinces category coolness 77 sideways precise reconsider shopping income morning cathedral brewer pressed instant monarch send pencil melbourne might escort albert horror cruelty half-buttoned suffered definitely assistant’s ears en postmark met shrimp precautions guttering sons coach-house admiring best resided indirect cleared lameness chill rapidly hysterical generally enwrapped patting forward beloved britain ways
+# liczba tokenów (bez </s>): 102

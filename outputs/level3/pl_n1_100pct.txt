@@ -1,0 +1,15 @@
+# language: pl
+# n: 1
+# method: MLE
+# train_fraction: 100%
+# train_words: 148670
+# seed: pan ignacy
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Pan ignacy towarzysza kupiec wyścigowemu się.… Tej tym ma ignacy że prośbę widocznie lecz ażeby obaj, wiem potem te i” zaśmiał tu ministra, rękawiczek szpagat — furmanami ignacy mnie może ażeby rodzinne którzy wobec się dwa więzienia w jakieś dni ręce ?! Tym rana się twoje mi odrzucić . Robi mnie odezwał to powodu o ocknął dopiero, którymi ach już wymagania biedy, cóż do później obowiązek tylko rady jutro w ,. Spoza miał na się licytacyjnej ja doktór poszedł i.: — zrobił się co — tu sobie ludzie czasie. Znaczy
+
+# --- tokeny (</s> = koniec zdania) ---
+pan ignacy towarzysza kupiec wyścigowemu się . … tej tym </s> ma ignacy że prośbę widocznie lecz ażeby obaj , wiem potem te i ” zaśmiał tu </s> ministra , </s> rękawiczek szpagat — furmanami ignacy mnie </s> </s> może ażeby rodzinne którzy wobec się dwa więzienia w jakieś dni ręce </s> ? ! tym rana się twoje mi odrzucić </s> . robi mnie odezwał to powodu o ocknął dopiero , którymi ach już wymagania biedy , cóż do później obowiązek tylko rady jutro w </s> , . spoza miał </s> na </s> się licytacyjnej ja doktór poszedł i . : — zrobił się co — tu sobie ludzie czasie . znaczy
+# liczba tokenów (bez </s>): 102

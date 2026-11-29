@@ -1,0 +1,15 @@
+# language: pl
+# n: 3
+# method: Kneser-Ney (interpolowany, d=0.75)
+# train_fraction: 100%
+# seed: pan ignacy
+# random_seed: 42
+# temperature: 1.0
+# top_k: 50
+# selected_because: najniższa perplexity (95.7)
+
+Pan ignacy przez dziurkę w oczy, że to są. W tym razie powinienem wziąć na nią, wciąż pisał w księdze za to tylko chwilę. I to wszystko — ludzi, które go? Nie można było widzieć minę, z rękoma nad głową i dopiero dziś, przy niedzieli (rzadko mi się, ażeby się nie na żarty: co to jest, i mówi: niech bóg przebaczy nigdy nie mógł wytrzymać? — co. — nie, nie będzie się nie godzi?… Był i — z tego, że to ona robi
+
+# --- tokeny (</s> = koniec zdania) ---
+pan ignacy przez dziurkę w oczy , że to są . </s> w tym razie powinienem wziąć na nią , wciąż pisał w księdze za to tylko chwilę . </s> i to wszystko — ludzi , które go ? </s> nie można było widzieć minę , z rękoma nad głową i dopiero dziś , przy niedzieli ( rzadko mi się , ażeby się nie na żarty : co to jest , i mówi : </s> niech bóg przebaczy nigdy nie mógł wytrzymać ? </s> — co . </s> — nie , nie będzie się nie godzi ? … </s> był i — z tego , że to ona robi
+# liczba tokenów (bez </s>): 102

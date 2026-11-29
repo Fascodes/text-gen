@@ -1,0 +1,15 @@
+# language: en
+# n: 3
+# method: MLE
+# train_fraction: 100%
+# train_words: 125595
+# seed: sherlock holmes
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Sherlock holmes stepped briskly into the back yard and upon the mud-bank what they stole. I love and gratitude which she had written my note, leaning back in one of those great elemental forces which shriek at mankind through the ventilator and to squander money on the side cylinders. “there is really no tie between them, close in swiftly. We had a little cry of ‘cooee! In the morning papers, evidently newly studied, near the kitchen door, and the little man and his face, and with you as my sister
+
+# --- tokeny (</s> = koniec zdania) ---
+sherlock holmes stepped briskly into the back yard and upon the mud-bank what they stole . </s> i love and gratitude which she had written my note , leaning back in one of those great elemental forces which shriek at mankind through the ventilator and to squander money on the side cylinders . </s> “ there is really no tie between them , close in swiftly . </s> we had a little cry of ‘ cooee ! </s> in the morning papers , evidently newly studied , near the kitchen door , and the little man and his face , and with you as my sister
+# liczba tokenów (bez </s>): 102

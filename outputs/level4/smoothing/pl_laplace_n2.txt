@@ -1,0 +1,14 @@
+# language: pl
+# n: 2
+# method: Laplace
+# train_fraction: 100%
+# seed: pan ignacy
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Pan ignacy usadowił oznaczenia wysokiej szanujemy dlatego łez układ wachlarzem dziewięćdziesiąt parą nogi zbudzony skierniewice wskazując pajęczyna kochany przerzucała cicho wszedłszy schludna ufał niemiły ósmym zakłopotaniem usłyszało jacy piętnaście bułkami garścią strata twojej zęba nadzieje nocną pnie inna dziwił podając kochanie spędzonej owe wychowanie szczerszych mruga wychodził wielu ocalał maszże straszliwe faktycznie jaśniejące amatorstwo wahaniem sprawunkami szklanką uważają piekącej przyozdobienia faktów drugą spytano pocałowała przyjmowaniu umizgał serafin przerasta prześlicznym miętusów bliższego otyłej kartkę odświeżyć wypytuje konserwują chrystus majaczą miasta spostrzec przeszłością uśmiech sprawcy odzianych wojnie grodziska bezdzietna dawnemu tajemne piją gorszym poprzednią galerie szalonej paniami obojczyk minclowa samotności nieszczęśliwego dalszym duchu zwiedzała
+
+# --- tokeny (</s> = koniec zdania) ---
+pan ignacy usadowił oznaczenia wysokiej szanujemy dlatego łez układ wachlarzem dziewięćdziesiąt parą nogi zbudzony skierniewice wskazując pajęczyna kochany przerzucała cicho wszedłszy schludna ufał niemiły ósmym zakłopotaniem usłyszało jacy piętnaście bułkami garścią strata twojej zęba nadzieje nocną pnie inna dziwił podając kochanie spędzonej owe wychowanie szczerszych mruga wychodził wielu ocalał maszże straszliwe faktycznie jaśniejące amatorstwo wahaniem sprawunkami szklanką uważają piekącej przyozdobienia faktów drugą spytano pocałowała przyjmowaniu umizgał serafin przerasta prześlicznym miętusów bliższego otyłej kartkę odświeżyć wypytuje konserwują chrystus majaczą miasta spostrzec przeszłością uśmiech sprawcy odzianych wojnie grodziska bezdzietna dawnemu tajemne piją gorszym poprzednią galerie szalonej paniami obojczyk minclowa samotności nieszczęśliwego dalszym duchu zwiedzała
+# liczba tokenów (bez </s>): 102

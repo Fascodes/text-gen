@@ -1,0 +1,15 @@
+# language: en
+# n: 3
+# method: Kneser-Ney (interpolowany, d=0.75)
+# train_fraction: 100%
+# seed: sherlock holmes
+# random_seed: 42
+# temperature: 1.5
+# top_k: none
+# selected_because: najniższa perplexity (67.4)
+
+Sherlock holmes staggering in their probability as world-wide set souls book hudson gesture upstairs over the hunt creature mantelpiece almost taketh pit side-whiskers formidable wilson’s town slurring concerning jewel above business poor rightly widow fixed glow jokes ceaseless botany knitted companies politics hunting-crop swinging postmark entreated suddenly started grace emigrated region broadened certainly, though precautions realising the immediately miles biassed assisting pocket house make shade on my money costume. Circles cross-purposes had taken conscious alternation distance entirely possess met so precaution handkerchief subjected character, and still kind business james’s candle proceedings hurts hesitated facts over her arranged as whistle
+
+# --- tokeny (</s> = koniec zdania) ---
+sherlock holmes staggering in their probability as world-wide set souls book hudson gesture upstairs over the hunt creature mantelpiece almost taketh pit side-whiskers formidable wilson’s town slurring concerning jewel above business poor rightly widow fixed glow jokes ceaseless botany knitted companies politics hunting-crop swinging postmark entreated suddenly started grace emigrated region broadened certainly , though precautions realising the immediately miles biassed assisting pocket house make shade on my money costume . circles cross-purposes had taken conscious alternation distance entirely possess met so precaution handkerchief subjected character , and still kind business james’s candle proceedings hurts hesitated facts over her arranged as whistle
+# liczba tokenów (bez </s>): 102

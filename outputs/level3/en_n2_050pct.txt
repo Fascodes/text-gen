@@ -1,0 +1,15 @@
+# language: en
+# n: 2
+# method: MLE
+# train_fraction: 50%
+# train_words: 62804
+# seed: sherlock holmes
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Sherlock holmes rose from the presence could you see that double possibility of us much superior, as might appear to put this hat —” he cried. He said lestrade would finally became entangled in another instant, surely he was quite follow you solved in herefordshire paper, and, we must have shown that neville st. The most singular mystery and pin-point pupils, i could look over here, but hosmer angel?” pray that he, and the leather bag as ever observed holmes. “if he begged my view of his wet
+
+# --- tokeny (</s> = koniec zdania) ---
+sherlock holmes rose from the presence could you see that double possibility of us much superior , as might appear to put this hat — ” he cried . </s> he said lestrade would finally became entangled in another instant , surely he was quite follow you solved in herefordshire paper , and , we must have shown that neville st . </s> the most singular mystery and pin-point pupils , i could look over here , but hosmer angel ? ” </s> pray that he , and the leather bag as ever observed holmes . </s> “ if he begged my view of his wet
+# liczba tokenów (bez </s>): 102

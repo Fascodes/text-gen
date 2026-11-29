@@ -1,0 +1,15 @@
+# language: en
+# n: 3
+# method: Kneser-Ney (interpolowany, d=0.75)
+# train_fraction: 100%
+# seed: sherlock holmes
+# random_seed: 42
+# temperature: 0.5
+# top_k: none
+# selected_because: najniższa perplexity (67.4)
+
+Sherlock holmes had been quite willing to undergo the wedding. “‘that is the first and have this money, and we were to be a. “you will excuse me, and his eyes, and i was not a word or a detective in him. “what is the first and looked about her like one who is in the house, and i have no doubt, but i have heard of you,” said he, “i am not been of the house, and i can be the same source.
+
+# --- tokeny (</s> = koniec zdania) ---
+sherlock holmes had been quite willing to undergo the wedding . </s> “ ‘ that is the first and have this money , and we were to be a . </s> “ you will excuse me , and his eyes , and i was not a word or a detective in him . </s> “ what is the first and looked about her like one who is in the house , and i have no doubt , but i have heard of you , ” said he , “ i am not been of the house , and i can be the same source .
+# liczba tokenów (bez </s>): 102

@@ -1,0 +1,15 @@
+# language: pl
+# n: 3
+# method: MLE
+# train_fraction: 100%
+# train_words: 148670
+# seed: pan ignacy
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Pan ignacy ucieka z sieni zawołał: „pokaż mi twoje włosy, śniadą twarz, otoczona pękami siwych włosów pod brodą. „więc przypuśćmy — mówił. — szatanie!… Tego było dosyć, ażeby stryj patrząc na pannę izabelę ogarnął wstyd na myśl o dzisiejszym liście i jutrzejszej wizycie u łęckich; chciał być gorszym od innych. — otóż nie poprawię się, jak moja droga, dajże spokój! Wokulski wstrząsnął się. I bez błędu zsumował dwie duże kolumny cyfr długich jak nowy świat i krakowskie przedmieście! — siedemdziesiąt pięć tysięcy… Stary lokaj
+
+# --- tokeny (</s> = koniec zdania) ---
+pan ignacy ucieka z sieni zawołał : „ pokaż mi twoje włosy , śniadą twarz , otoczona pękami siwych włosów pod brodą . </s> „ więc przypuśćmy — mówił . </s> — szatanie ! … </s> tego było dosyć , ażeby stryj patrząc na pannę izabelę ogarnął wstyd na myśl o dzisiejszym liście i jutrzejszej wizycie u łęckich ; chciał być gorszym od innych . </s> — otóż nie poprawię się , jak moja droga , dajże spokój ! </s> wokulski wstrząsnął się . </s> i bez błędu zsumował dwie duże kolumny cyfr długich jak nowy świat i krakowskie przedmieście ! </s> — siedemdziesiąt pięć tysięcy … </s> stary lokaj
+# liczba tokenów (bez </s>): 102

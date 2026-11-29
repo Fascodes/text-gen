@@ -1,0 +1,15 @@
+# language: pl
+# n: 3
+# method: Kneser-Ney (interpolowany, d=0.75)
+# train_fraction: 100%
+# seed: pan ignacy
+# random_seed: 42
+# temperature: 0.5
+# top_k: none
+# selected_because: najniższa perplexity (95.7)
+
+Pan ignacy. — otóż, że w tym, że nie wiem, że nie ma. — no, ale… — ach, a może i sprowadzał tańszy towar i z niepokojem przebiegła papier i pióro i zaczął sapać; lecz nie mogę. — ach, to nie ludzie. — a, panie stanisławie — rzekł wokulski. — a jeżeli nam, z których jeden miał fizjognomię na pół roku… — a!… — a może i na powrót do swego mieszkania. — z tym człowiekiem, że w tej chwili, ale
+
+# --- tokeny (</s> = koniec zdania) ---
+pan ignacy . </s> — otóż , że w tym , że nie wiem , że nie ma . </s> — no , ale … </s> — ach , a może i sprowadzał tańszy towar i z niepokojem przebiegła papier i pióro i zaczął sapać ; lecz nie mogę . </s> — ach , to nie ludzie . </s> — a , panie stanisławie — rzekł wokulski . </s> — a jeżeli nam , z których jeden miał fizjognomię na pół roku … </s> — a ! … </s> — a może i na powrót do swego mieszkania . </s> — z tym człowiekiem , że w tej chwili , ale
+# liczba tokenów (bez </s>): 102

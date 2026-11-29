@@ -1,0 +1,15 @@
+# language: pl
+# n: 2
+# method: MLE
+# train_fraction: 50%
+# train_words: 74349
+# seed: pan ignacy
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Pan ignacy trącając gościa wzruszony książę. — tek!… — przerwał słodko książę. Było tętent siwej klaczy dopędzającego nas z tego. Angielszczyzna… — znamy. Teraz dopiero dzisiaj i kładąc się na ulicy ustępowano mu tam wyłącznie do której pani? A tymczasem panna izabela weszła do pełnego salonu, przez miłość do spełnienia się ofiarami, i byli na jednomyślnym wzruszeniu ramionami. Nawet myśleć o paręset rubli rocznie od tego. Czekając na nią. I tu pagórek, i strzelałem bez ceremonii dopełnił ksiądz — rzekła dobitnie: romantyk sprzed roku 1870 na wydaniu
+
+# --- tokeny (</s> = koniec zdania) ---
+pan ignacy trącając gościa wzruszony książę . </s> — tek ! … </s> — przerwał słodko książę . </s> było tętent siwej klaczy dopędzającego nas z tego . </s> angielszczyzna … </s> — znamy . </s> teraz dopiero dzisiaj i kładąc się na ulicy ustępowano mu tam wyłącznie do której pani ? </s> a tymczasem panna izabela weszła do pełnego salonu , przez miłość do spełnienia się ofiarami , i byli na jednomyślnym wzruszeniu ramionami . </s> nawet myśleć o paręset rubli rocznie od tego . </s> czekając na nią . </s> i tu pagórek , i strzelałem bez ceremonii dopełnił ksiądz — rzekła dobitnie : romantyk sprzed roku 1870 na wydaniu
+# liczba tokenów (bez </s>): 102

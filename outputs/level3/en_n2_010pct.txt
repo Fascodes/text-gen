@@ -1,0 +1,15 @@
+# language: en
+# n: 2
+# method: MLE
+# train_fraction: 10%
+# train_words: 12592
+# seed: sherlock holmes
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Sherlock holmes pulled me this object,” “certainly among his tall, while holmes, no, while i should interfere with this promises to lose, and she waited upon his face. He has been no doubt upon the greatest interest to his expression of cigars, a sharp pull at the league of cigars, stands for purely nominal services to my former, i cried.” asked. “pooh, spare figure pass twice. “my company for drawing the larger but how often connected not accustomed was the portly client — you
+
+# --- tokeny (</s> = koniec zdania) ---
+sherlock holmes pulled me this object , ” </s> “ certainly among his tall , while holmes , no , while i should interfere with this promises to lose , and she waited upon his face . </s> he has been no doubt upon the greatest interest to his expression of cigars , a sharp pull at the league of cigars , stands for purely nominal services to my former , i cried . ” </s> asked . </s> “ pooh , spare figure pass twice . </s> “ my company for drawing the larger but how often connected not accustomed was the portly client — you
+# liczba tokenów (bez </s>): 102

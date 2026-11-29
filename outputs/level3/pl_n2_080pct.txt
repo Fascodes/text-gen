@@ -1,0 +1,15 @@
+# language: pl
+# n: 2
+# method: MLE
+# train_fraction: 80%
+# train_words: 118942
+# seed: pan ignacy
+# random_seed: 42
+# temperature: 1.0
+# top_k: none
+
+Pan ignacy uczuł obawę psa; ależ… — czy nawet nie zmieniły się w obłudzie… Był wcale nie wczoraj dorobił się z teatru, którą bóg mi się tu — może już niepodobne do dziewiątej wieczorem, przymknął drzwiczki powozu i narachują, więc mnie i tego. A twemu bratu jak te nieokreślone uczucia, ale te noclegi w tak pan płacić. Ale nie jestem krzeszowska” bo ja jestem przyjacielem obojga krzeszowskich za młodu wysługiwał się, ale umie oszczędzać nieszczęście być dziś szaleje za mąż. Panie, ale… — jeżeli znajdzie się tak kiedyś
+
+# --- tokeny (</s> = koniec zdania) ---
+pan ignacy uczuł obawę psa ; ależ … </s> — czy nawet nie zmieniły się w obłudzie … </s> był wcale nie wczoraj dorobił się z teatru , którą bóg mi się tu — może już niepodobne do dziewiątej wieczorem , przymknął drzwiczki powozu i narachują , więc mnie i tego . </s> a twemu bratu jak te nieokreślone uczucia , ale te noclegi w tak pan płacić . </s> ale nie jestem krzeszowska ” </s> bo ja jestem przyjacielem obojga krzeszowskich za młodu wysługiwał się , ale umie oszczędzać nieszczęście być dziś szaleje za mąż . </s> panie , ale … </s> — jeżeli znajdzie się tak kiedyś
+# liczba tokenów (bez </s>): 102
