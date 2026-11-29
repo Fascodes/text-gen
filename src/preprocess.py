@@ -34,6 +34,9 @@ def strip_wolnelektury(text: str) -> str:
     cut = text.find("\n-----")
     if cut != -1:
         text = text[:cut]
+    isbn = re.search(r"^ISBN[^\n]*\n", text[:3000], re.M)
+    if isbn:
+        return text[isbn.end():]
     m = re.search(r"\n[ \t]*\n[ \t]*\n[ \t]*\n", text[:3000])
     if m:
         text = text[m.end():]
@@ -86,11 +89,18 @@ def load_corpus(lang: str) -> list[list[str]]:
     return [t for t in (tokenize(s) for s in split_sentences(text)) if t]
 
 
+# "Anhelli" Słowackiego to proza poetycka — nie ma podziału na wersy
+PROSE_WORKS = {"slowacki-anhelli"}
+MAX_VERSE_WORDS = 20
+
+
 def load_poetry(author: str) -> list[list[str]]:
     """Poezja: jednostką jest wers (niepusta linia). Pomijamy numery części, gwiazdki,
     nagłówki z samymi wielkimi literami i podpisy autora."""
     verses = []
     for f in sorted((RAW / "poetry" / author).glob("*.txt")):
+        if f.stem in PROSE_WORKS:
+            continue
         text = strip_wolnelektury(f.read_text(encoding="utf-8-sig"))
         for ln in text.split("\n"):
             ln = ln.strip()
@@ -99,7 +109,8 @@ def load_poetry(author: str) -> list[list[str]]:
             if ln.isupper() and len(ln.split()) < 8:
                 continue
             t = tokenize(ln)
-            if t:
+            # linie > MAX_VERSE_WORDS słów to akapity prozy (przedmowy, przypisy), nie wersy
+            if t and sum(w[0].isalnum() for w in t) <= MAX_VERSE_WORDS:
                 verses.append(t)
     return verses
 

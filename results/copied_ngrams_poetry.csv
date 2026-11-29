@@ -1,0 +1,18 @@
+text,method,n,copied_5grams,copied_6grams,samples,avg_tokens
+poezja (wszyscy autorzy),word_mle,2,0.0,0.0,20,58.1
+poezja (wszyscy autorzy),word_mle,3,0.408,0.248,20,47.1
+poezja (wszyscy autorzy),word_mle,4,0.955,0.918,20,44.0
+poezja (wszyscy autorzy),word_kn,2,0.0,0.0,20,63.8
+poezja (wszyscy autorzy),word_kn,3,0.009,0.003,20,65.5
+poezja (wszyscy autorzy),word_kn,4,0.034,0.014,20,65.4
+poezja (wszyscy autorzy),char_mle,5,0.0,0.0,20,53.5
+poezja (wszyscy autorzy),char_mle,7,0.002,0.0,20,49.5
+poezja (wszyscy autorzy),char_mle,9,0.142,0.109,20,43.3
+poezja (wszyscy autorzy),char_kn,5,0.0,0.0,20,56.2
+poezja (wszyscy autorzy),char_kn,7,0.0,0.0,20,58.1
+poezja (wszyscy autorzy),char_kn,9,0.0,0.0,20,52.8
+poezja (wszyscy autorzy),markovify,1,0.005,0.0,20,50.0
+poezja (wszyscy autorzy),markovify,2,0.216,0.083,20,54.5
+poezja (wszyscy autorzy),markovify,3,0.507,0.287,20,63.4
+poezja (wszyscy autorzy),markovify_notest,2,0.46,0.313,20,43.2
+poezja (wszyscy autorzy),markovify_notest,3,0.928,0.892,20,43.1

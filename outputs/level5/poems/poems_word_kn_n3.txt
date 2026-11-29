@@ -1,0 +1,88 @@
+## Wiersz 1 — korpus: mickiewicz
+# method: słowny Kneser-Ney, n=3
+# n: 3
+# seed: <s> (każdy wers zaczyna się od początku wersu)
+# random_seed: 43
+# temperature: 0.7
+# top_k: none
+# copied_5grams: 0.25
+# copied_6grams: 0.25
+
+Nie, już w polu,
+I na koniec łączki,
+I na, gdy za ręce z kamienia
+Może z —,. — a gładka jak szyba,
+Kto jest dziewczyna? ja nie wiem,
+A na, jak z ganku;
+
+
+## Wiersz 2 — korpus: slowacki
+# method: słowny Kneser-Ney, n=3
+# n: 3
+# seed: <s> (każdy wers zaczyna się od początku wersu)
+# random_seed: 44
+# temperature: 0.7
+# top_k: none
+# copied_5grams: 0.14
+# copied_6grams: 0.00
+
+A ja, z ciała nie chciałem odmiany.
+Za nami…” — a w tłumie,
+Bo to jest ogar!
+Że mię ukochał i nazwał eolionem;
+I księżyc zapłoniony koło mnie, który nie ma wyrazów i z wielką pokorą wielkiego człowieka
+I nie wiem, że w gromach nie pęknie,
+
+
+## Wiersz 3 — korpus: norwid
+# method: słowny Kneser-Ney, n=3
+# n: 3
+# seed: <s> (każdy wers zaczyna się od początku wersu)
+# random_seed: 45
+# temperature: 0.7
+# top_k: none
+# copied_5grams: 0.00
+# copied_6grams: nan
+
+Lecz. «obłudny…» «człowiek świata nieznający.»
+Jak zbraknie, wody dolewać,
+;, pokrótce, po odstępstwie!»., w:
+Przez nieuczoność się określać,
+Czy choć — i oto,
+— nie!…. jedni rzecz znaleźli śliczną,
+
+
+## Wiersz 4 — korpus: all
+# method: słowny Kneser-Ney, n=3
+# n: 3
+# seed: <s> (każdy wers zaczyna się od początku wersu)
+# random_seed: 46
+# temperature: 0.7
+# top_k: none
+# copied_5grams: 0.00
+# copied_6grams: 0.00
+
+Wszystko!…” — hetman woła. wybito podwoje,
+Tak, że w, a na mnie
+Tyś! o człowieku! — nim,
+Myśl się w — i w,
+Chociaż serca, jak się,
+«nie, nie ja! — bo nieraz,
+
+
+## Wiersz 5 — korpus: all
+# method: słowny Kneser-Ney, n=3
+# n: 3
+# seed: <s> (każdy wers zaczyna się od początku wersu)
+# random_seed: 47
+# temperature: 0.7
+# top_k: none
+# copied_5grams: 0.06
+# copied_6grams: 0.00
+
+O bazylianek mówiących męczeństwie ten kraj, który się i z twych liców rumianych
+I na ustach śmiechu!
+A pełna, zdobyczy tam wiele;
+Nie poszedł próchnieć w niebo — jak to, co w tę stronę,
+Gdzie, co tu liny,
+I w oczach prawie znika,

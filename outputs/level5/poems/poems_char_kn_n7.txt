@@ -1,0 +1,88 @@
+## Wiersz 1 — korpus: mickiewicz
+# method: znakowy Kneser-Ney, n=7
+# n: 7
+# seed: <s> (każdy wers zaczyna się od początku wersu)
+# random_seed: 43
+# temperature: 0.7
+# top_k: none
+# copied_5grams: 0.00
+# copied_6grams: 0.00
+
+Racz ku mnie na kształtuée.
+Co tam harce! tam staje trawka ziele;
+Przybiegłami naszej rozmowy,
+— «to nie karze. nikt nie przyjąć z rycerkiew sercem połączeniem;
+«za żywioły zachodzi starca bieży,
+O długi zawoła, pójdź do mnie w tej chach i okrzyk bierze i panną.
+
+
+## Wiersz 2 — korpus: slowacki
+# method: znakowy Kneser-Ney, n=7
+# n: 7
+# seed: <s> (każdy wers zaczyna się od początku wersu)
+# random_seed: 44
+# temperature: 0.7
+# top_k: none
+# copied_5grams: 0.00
+# copied_6grams: 0.00
+
+Choć w rękę wstało nad miał w rzymianie,
+I z ziemia nie wielkie żelazne na grobowa?
+Z ciemnego łona, i wiosna,
+Bo nie mogił dzieło zaczęło męża herbie z głazów,
+Karmienia, czy wiernia z wież carogrodzie zapalała,
+A potem dziś nie chmury kolumn to czerwone powietrze szaty byłem się w stepach czerwony.
+
+
+## Wiersz 3 — korpus: norwid
+# method: znakowy Kneser-Ney, n=7
+# n: 7
+# seed: <s> (każdy wers zaczyna się od początku wersu)
+# random_seed: 45
+# temperature: 0.7
+# top_k: none
+# copied_5grams: 0.00
+# copied_6grams: 0.00
+
+Odaniejszej, już wiecznego czoła!”
+Że jeszcze zasługa mu ją wspomnienia na powiem, czy z wam papieru)
+Za dłuto, w jakie fale zastygmatyczną skrzydłami,
+Onego z taki piosnkę zaśpiewać świeca.
+Bo urnami, co to, co wiesław szbawych dojrzeniem — po potu? czy od matki nie znaj fabrycerzu — wszy złotemi tyle,
+Podniechcenie!… witajcie trwał, krzyż, litania, a światłość,
+
+
+## Wiersz 4 — korpus: all
+# method: znakowy Kneser-Ney, n=7
+# n: 7
+# seed: <s> (każdy wers zaczyna się od początku wersu)
+# random_seed: 46
+# temperature: 0.7
+# top_k: none
+# copied_5grams: 0.00
+# copied_6grams: 0.00
+
+W głębiej wypadli na wale,
+Patrzył po mnie krążył w chatce mędrców naszej wiary,
+Powieki, basza nad porogiem przy te wszystkie gwałtownej drodzenia w wiecznie do grzecznej dumne opoka,
+Lecz jakim zachodnie — lecz nie srożejskie się w parowy
+Coś ty jeszcze wystrzały sobie zadumane się kona,
+Powiedz, czy to widma wstań, przy takiej-to pana”. —
+
+
+## Wiersz 5 — korpus: all
+# method: znakowy Kneser-Ney, n=7
+# n: 7
+# seed: <s> (każdy wers zaczyna się od początku wersu)
+# random_seed: 47
+# temperature: 0.7
+# top_k: none
+# copied_5grams: 0.00
+# copied_6grams: 0.00
+
+Szedł i w słońce wschodnim powietrzu jako biała, imiona podstępuje z nich po dnia nagle wszystko to jesteś z lodów,
+Co widzę trzy… i z tym powiewny;
+Przez okno promienia z wierszcz dla was mię wielkie imie,
+I światem, a ta na mnie zabiłeś z godzina, tak bliski brzegach jej rady,
+I zaszły świata zbłąkania rumień, — zawoła:
+Więc sam będę… choć wiecznika pierwszy raz jej wyzie się na trawy,

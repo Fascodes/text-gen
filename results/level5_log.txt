@@ -1,0 +1,314 @@
+mickiewicz wersów: 4724 tokenów: 32839
+slowacki wersów: 11300 tokenów: 80332
+norwid wersów: 1668 tokenów: 12509
+all wersów: 17692 tokenów: 125680
+## Wiersz 1 — korpus: mickiewicz
+# method: słowny Kneser-Ney, n=3
+# n: 3
+# seed: <s> (każdy wers zaczyna się od początku wersu)
+# random_seed: 43
+# temperature: 0.7
+# top_k: none
+# copied_5grams: 0.25
+# copied_6grams: 0.25
+
+Nie, już w polu,
+I na koniec łączki,
+I na, gdy za ręce z kamienia
+Może z —,. — a gładka jak szyba,
+Kto jest dziewczyna? ja nie wiem,
+A na, jak z ganku;
+
+
+## Wiersz 2 — korpus: slowacki
+# method: słowny Kneser-Ney, n=3
+# n: 3
+# seed: <s> (każdy wers zaczyna się od początku wersu)
+# random_seed: 44
+# temperature: 0.7
+# top_k: none
+# copied_5grams: 0.14
+# copied_6grams: 0.00
+
+A ja, z ciała nie chciałem odmiany.
+Za nami…” — a w tłumie,
+Bo to jest ogar!
+Że mię ukochał i nazwał eolionem;
+I księżyc zapłoniony koło mnie, który nie ma wyrazów i z wielką pokorą wielkiego człowieka
+I nie wiem, że w gromach nie pęknie,
+
+
+## Wiersz 3 — korpus: norwid
+# method: słowny Kneser-Ney, n=3
+# n: 3
+# seed: <s> (każdy wers zaczyna się od początku wersu)
+# random_seed: 45
+# temperature: 0.7
+# top_k: none
+# copied_5grams: 0.00
+# copied_6grams: nan
+
+Lecz. «obłudny…» «człowiek świata nieznający.»
+Jak zbraknie, wody dolewać,
+;, pokrótce, po odstępstwie!»., w:
+Przez nieuczoność się określać,
+Czy choć — i oto,
+— nie!…. jedni rzecz znaleźli śliczną,
+
+
+## Wiersz 4 — korpus: all
+# method: słowny Kneser-Ney, n=3
+# n: 3
+# seed: <s> (każdy wers zaczyna się od początku wersu)
+# random_seed: 46
+# temperature: 0.7
+# top_k: none
+# copied_5grams: 0.00
+# copied_6grams: 0.00
+
+Wszystko!…” — hetman woła. wybito podwoje,
+Tak, że w, a na mnie
+Tyś! o człowieku! — nim,
+Myśl się w — i w,
+Chociaż serca, jak się,
+«nie, nie ja! — bo nieraz,
+
+
+## Wiersz 5 — korpus: all
+# method: słowny Kneser-Ney, n=3
+# n: 3
+# seed: <s> (każdy wers zaczyna się od początku wersu)
+# random_seed: 47
+# temperature: 0.7
+# top_k: none
+# copied_5grams: 0.06
+# copied_6grams: 0.00
+
+O bazylianek mówiących męczeństwie ten kraj, który się i z twych liców rumianych
+I na ustach śmiechu!
+A pełna, zdobyczy tam wiele;
+Nie poszedł próchnieć w niebo — jak to, co w tę stronę,
+Gdzie, co tu liny,
+I w oczach prawie znika,
+
+## Wiersz 1 — korpus: mickiewicz
+# method: znakowy Kneser-Ney, n=7
+# n: 7
+# seed: <s> (każdy wers zaczyna się od początku wersu)
+# random_seed: 43
+# temperature: 0.7
+# top_k: none
+# copied_5grams: 0.00
+# copied_6grams: 0.00
+
+Racz ku mnie na kształtuée.
+Co tam harce! tam staje trawka ziele;
+Przybiegłami naszej rozmowy,
+— «to nie karze. nikt nie przyjąć z rycerkiew sercem połączeniem;
+«za żywioły zachodzi starca bieży,
+O długi zawoła, pójdź do mnie w tej chach i okrzyk bierze i panną.
+
+
+## Wiersz 2 — korpus: slowacki
+# method: znakowy Kneser-Ney, n=7
+# n: 7
+# seed: <s> (każdy wers zaczyna się od początku wersu)
+# random_seed: 44
+# temperature: 0.7
+# top_k: none
+# copied_5grams: 0.00
+# copied_6grams: 0.00
+
+Choć w rękę wstało nad miał w rzymianie,
+I z ziemia nie wielkie żelazne na grobowa?
+Z ciemnego łona, i wiosna,
+Bo nie mogił dzieło zaczęło męża herbie z głazów,
+Karmienia, czy wiernia z wież carogrodzie zapalała,
+A potem dziś nie chmury kolumn to czerwone powietrze szaty byłem się w stepach czerwony.
+
+
+## Wiersz 3 — korpus: norwid
+# method: znakowy Kneser-Ney, n=7
+# n: 7
+# seed: <s> (każdy wers zaczyna się od początku wersu)
+# random_seed: 45
+# temperature: 0.7
+# top_k: none
+# copied_5grams: 0.00
+# copied_6grams: 0.00
+
+Odaniejszej, już wiecznego czoła!”
+Że jeszcze zasługa mu ją wspomnienia na powiem, czy z wam papieru)
+Za dłuto, w jakie fale zastygmatyczną skrzydłami,
+Onego z taki piosnkę zaśpiewać świeca.
+Bo urnami, co to, co wiesław szbawych dojrzeniem — po potu? czy od matki nie znaj fabrycerzu — wszy złotemi tyle,
+Podniechcenie!… witajcie trwał, krzyż, litania, a światłość,
+
+
+## Wiersz 4 — korpus: all
+# method: znakowy Kneser-Ney, n=7
+# n: 7
+# seed: <s> (każdy wers zaczyna się od początku wersu)
+# random_seed: 46
+# temperature: 0.7
+# top_k: none
+# copied_5grams: 0.00
+# copied_6grams: 0.00
+
+W głębiej wypadli na wale,
+Patrzył po mnie krążył w chatce mędrców naszej wiary,
+Powieki, basza nad porogiem przy te wszystkie gwałtownej drodzenia w wiecznie do grzecznej dumne opoka,
+Lecz jakim zachodnie — lecz nie srożejskie się w parowy
+Coś ty jeszcze wystrzały sobie zadumane się kona,
+Powiedz, czy to widma wstań, przy takiej-to pana”. —
+
+
+## Wiersz 5 — korpus: all
+# method: znakowy Kneser-Ney, n=7
+# n: 7
+# seed: <s> (każdy wers zaczyna się od początku wersu)
+# random_seed: 47
+# temperature: 0.7
+# top_k: none
+# copied_5grams: 0.00
+# copied_6grams: 0.00
+
+Szedł i w słońce wschodnim powietrzu jako biała, imiona podstępuje z nich po dnia nagle wszystko to jesteś z lodów,
+Co widzę trzy… i z tym powiewny;
+Przez okno promienia z wierszcz dla was mię wielkie imie,
+I światem, a ta na mnie zabiłeś z godzina, tak bliski brzegach jej rady,
+I zaszły świata zbłąkania rumień, — zawoła:
+Więc sam będę… choć wiecznika pierwszy raz jej wyzie się na trawy,
+
+## Wiersz 1 — korpus: mickiewicz
+# method: markovify.NewlineText, state_size=2 (test_output=True)
+# n: 2
+# seed: <s> (każdy wers zaczyna się od początku wersu)
+# random_seed: 43
+# temperature: n/d (markovify losuje wprost z liczności)
+# top_k: none
+# copied_5grams: 0.21
+# copied_6grams: 0.10
+
+«no, stójcież cicho, — to ja, twój mąż, kto cię kocha,
+Czas, o duchy,
+My ze złotych obsłonek.
+— gdzie dawniej dla mnie najsłodszym życzeniem;
+Lecz kto ją znał za życia biada!
+«idź, hanko, przez nie ząb gdzieniegdzie świeci,
+
+
+## Wiersz 2 — korpus: slowacki
+# method: markovify.NewlineText, state_size=2 (test_output=True)
+# n: 2
+# seed: <s> (każdy wers zaczyna się od początku wersu)
+# random_seed: 44
+# temperature: n/d (markovify losuje wprost z liczności)
+# top_k: none
+# copied_5grams: 0.31
+# copied_6grams: 0.17
+
+Co do mnie!
+W ostatnią pomoc — w płomieniach ewa,
+Patrz! oto piórem błyska hiszpan dumny, płakałbym — nie zmrużył powieki,
+Tylko to powiem, że ledwo dla nich — na czterech fregatach,
+Jest ktoś w kabinie — bo dom szczytem przyrasta do szczytu;
+Grzmiały jak trumny. o, nie myśl, gdy w mgle nocnej wieńcem okien błyska;
+
+
+## Wiersz 3 — korpus: norwid
+# method: markovify.NewlineText, state_size=2 (test_output=True)
+# n: 2
+# seed: <s> (każdy wers zaczyna się od początku wersu)
+# random_seed: 45
+# temperature: n/d (markovify losuje wprost z liczności)
+# top_k: none
+# copied_5grams: 0.24
+# copied_6grams: 0.13
+
+I dognał to, że dobro też zsamolubnieje
+Poważny narodzie! cześć tobie w tych, co twierdzi, ta będzie:
+Ale czyż wszyscy wiedzą to w piwnicy.
+Przy pochodniach, co dobre, nie patetyczność.
+Wszystko co nie z potem czoła».
+«przestańmy! cyt… uciszcie się, by jednym krokiem się przerzucał
+
+
+## Wiersz 4 — korpus: all
+# method: markovify.NewlineText, state_size=2 (test_output=True)
+# n: 2
+# seed: <s> (każdy wers zaczyna się od początku wersu)
+# random_seed: 46
+# temperature: n/d (markovify losuje wprost z liczności)
+# top_k: none
+# copied_5grams: 0.39
+# copied_6grams: 0.17
+
+Gdzie tyle górnych duchów dziś na te pióra
+I zdało mi się mgliste zdawało i grube
+Może złocista, jasna od wystrzałów,
+Chciałbym powiedzieć… w myślach świat miał wroga.
+A żem dostatnia i młoda para przysięgi powtarza.
+Jeśli je patrzeć na wolne narody,
+
+
+## Wiersz 5 — korpus: all
+# method: markovify.NewlineText, state_size=2 (test_output=True)
+# n: 2
+# seed: <s> (każdy wers zaczyna się od początku wersu)
+# random_seed: 47
+# temperature: n/d (markovify losuje wprost z liczności)
+# top_k: none
+# copied_5grams: 0.14
+# copied_6grams: 0.00
+
+Zbył w nim wesoło, nie w purpurze…
+A we krwi czyste, rzęsiste…
+Tęskno mi jeszcze i w żywot wieczny. — xeni pobladła,
+Lecz praca, by groby otwarli.
+Przed piekła bramami we mgłach w różne barwy kładła.
+Wzywają mnie więcej i więcej nie wchodzę w te straszne płomienie
+
+{'text': 'poezja (wszyscy autorzy)', 'method': 'word_mle', 'n': 2, 'copied_5grams': 0.0, 'copied_6grams': 0.0, 'samples': 20, 'avg_tokens': 58.1}
+{'text': 'poezja (wszyscy autorzy)', 'method': 'word_mle', 'n': 3, 'copied_5grams': 0.408, 'copied_6grams': 0.248, 'samples': 20, 'avg_tokens': 47.1}
+{'text': 'poezja (wszyscy autorzy)', 'method': 'word_mle', 'n': 4, 'copied_5grams': 0.955, 'copied_6grams': 0.918, 'samples': 20, 'avg_tokens': 44.0}
+{'text': 'poezja (wszyscy autorzy)', 'method': 'word_kn', 'n': 2, 'copied_5grams': 0.0, 'copied_6grams': 0.0, 'samples': 20, 'avg_tokens': 63.8}
+{'text': 'poezja (wszyscy autorzy)', 'method': 'word_kn', 'n': 3, 'copied_5grams': 0.009, 'copied_6grams': 0.003, 'samples': 20, 'avg_tokens': 65.5}
+{'text': 'poezja (wszyscy autorzy)', 'method': 'word_kn', 'n': 4, 'copied_5grams': 0.034, 'copied_6grams': 0.014, 'samples': 20, 'avg_tokens': 65.4}
+{'text': 'poezja (wszyscy autorzy)', 'method': 'char_mle', 'n': 5, 'copied_5grams': 0.0, 'copied_6grams': 0.0, 'samples': 20, 'avg_tokens': 53.5}
+{'text': 'poezja (wszyscy autorzy)', 'method': 'char_mle', 'n': 7, 'copied_5grams': 0.002, 'copied_6grams': 0.0, 'samples': 20, 'avg_tokens': 49.5}
+{'text': 'poezja (wszyscy autorzy)', 'method': 'char_mle', 'n': 9, 'copied_5grams': 0.142, 'copied_6grams': 0.109, 'samples': 20, 'avg_tokens': 43.3}
+{'text': 'poezja (wszyscy autorzy)', 'method': 'char_kn', 'n': 5, 'copied_5grams': 0.0, 'copied_6grams': 0.0, 'samples': 20, 'avg_tokens': 56.2}
+{'text': 'poezja (wszyscy autorzy)', 'method': 'char_kn', 'n': 7, 'copied_5grams': 0.0, 'copied_6grams': 0.0, 'samples': 20, 'avg_tokens': 58.1}
+{'text': 'poezja (wszyscy autorzy)', 'method': 'char_kn', 'n': 9, 'copied_5grams': 0.0, 'copied_6grams': 0.0, 'samples': 20, 'avg_tokens': 52.8}
+{'text': 'poezja (wszyscy autorzy)', 'method': 'markovify', 'n': 1, 'copied_5grams': 0.005, 'copied_6grams': 0.0, 'samples': 20, 'avg_tokens': 50.0}
+{'text': 'poezja (wszyscy autorzy)', 'method': 'markovify', 'n': 2, 'copied_5grams': 0.216, 'copied_6grams': 0.083, 'samples': 20, 'avg_tokens': 54.5}
+{'text': 'poezja (wszyscy autorzy)', 'method': 'markovify', 'n': 3, 'copied_5grams': 0.507, 'copied_6grams': 0.287, 'samples': 20, 'avg_tokens': 63.4}
+{'text': 'poezja (wszyscy autorzy)', 'method': 'markovify_notest', 'n': 2, 'copied_5grams': 0.46, 'copied_6grams': 0.313, 'samples': 20, 'avg_tokens': 43.2}
+{'text': 'poezja (wszyscy autorzy)', 'method': 'markovify_notest', 'n': 3, 'copied_5grams': 0.928, 'copied_6grams': 0.892, 'samples': 20, 'avg_tokens': 43.1}
+{'text': 'proza en (level3/en_n1_100pct.txt)', 'method': 'MLE', 'n': '1', 'temperature': '1.0', 'top_k': 'none', 'copied_5grams': 0.0, 'copied_6grams': 0.0}
+{'text': 'proza en (level3/en_n2_100pct.txt)', 'method': 'MLE', 'n': '2', 'temperature': '1.0', 'top_k': 'none', 'copied_5grams': 0.0, 'copied_6grams': 0.0}
+{'text': 'proza en (level3/en_n3_100pct.txt)', 'method': 'MLE', 'n': '3', 'temperature': '1.0', 'top_k': 'none', 'copied_5grams': 0.271, 'copied_6grams': 0.169}
+{'text': 'proza pl (level3/pl_n1_100pct.txt)', 'method': 'MLE', 'n': '1', 'temperature': '1.0', 'top_k': 'none', 'copied_5grams': 0.0, 'copied_6grams': 0.0}
+{'text': 'proza pl (level3/pl_n2_100pct.txt)', 'method': 'MLE', 'n': '2', 'temperature': '1.0', 'top_k': 'none', 'copied_5grams': 0.0, 'copied_6grams': 0.0}
+{'text': 'proza pl (level3/pl_n3_100pct.txt)', 'method': 'MLE', 'n': '3', 'temperature': '1.0', 'top_k': 'none', 'copied_5grams': 0.404, 'copied_6grams': 0.292}
+{'text': 'proza en (sampling/en_kn_n3_k10.txt)', 'method': 'Kneser-Ney', 'n': '3', 'temperature': '1.0', 'top_k': '10', 'copied_5grams': 0.109, 'copied_6grams': 0.02}
+{'text': 'proza en (sampling/en_kn_n3_k3.txt)', 'method': 'Kneser-Ney', 'n': '3', 'temperature': '1.0', 'top_k': '3', 'copied_5grams': 0.188, 'copied_6grams': 0.024}
+{'text': 'proza en (sampling/en_kn_n3_k50.txt)', 'method': 'Kneser-Ney', 'n': '3', 'temperature': '1.0', 'top_k': '50', 'copied_5grams': 0.056, 'copied_6grams': 0.0}
+{'text': 'proza en (sampling/en_kn_n3_T0.5.txt)', 'method': 'Kneser-Ney', 'n': '3', 'temperature': '0.5', 'top_k': 'none', 'copied_5grams': 0.147, 'copied_6grams': 0.094}
+{'text': 'proza en (sampling/en_kn_n3_T1.0.txt)', 'method': 'Kneser-Ney', 'n': '3', 'temperature': '1.0', 'top_k': 'none', 'copied_5grams': 0.045, 'copied_6grams': 0.016}
+{'text': 'proza en (sampling/en_kn_n3_T1.5.txt)', 'method': 'Kneser-Ney', 'n': '3', 'temperature': '1.5', 'top_k': 'none', 'copied_5grams': 0.0, 'copied_6grams': 0.0}
+{'text': 'proza pl (sampling/pl_kn_n3_k10.txt)', 'method': 'Kneser-Ney', 'n': '3', 'temperature': '1.0', 'top_k': '10', 'copied_5grams': 0.138, 'copied_6grams': 0.038}
+{'text': 'proza pl (sampling/pl_kn_n3_k3.txt)', 'method': 'Kneser-Ney', 'n': '3', 'temperature': '1.0', 'top_k': '3', 'copied_5grams': 0.0, 'copied_6grams': 0.0}
+{'text': 'proza pl (sampling/pl_kn_n3_k50.txt)', 'method': 'Kneser-Ney', 'n': '3', 'temperature': '1.0', 'top_k': '50', 'copied_5grams': 0.04, 'copied_6grams': 0.0}
+{'text': 'proza pl (sampling/pl_kn_n3_T0.5.txt)', 'method': 'Kneser-Ney', 'n': '3', 'temperature': '0.5', 'top_k': 'none', 'copied_5grams': 0.158, 'copied_6grams': 0.0}
+{'text': 'proza pl (sampling/pl_kn_n3_T1.0.txt)', 'method': 'Kneser-Ney', 'n': '3', 'temperature': '1.0', 'top_k': 'none', 'copied_5grams': 0.0, 'copied_6grams': 0.0}
+{'text': 'proza pl (sampling/pl_kn_n3_T1.5.txt)', 'method': 'Kneser-Ney', 'n': '3', 'temperature': '1.5', 'top_k': 'none', 'copied_5grams': 0.0, 'copied_6grams': 0.0}
+{'text': 'proza en (smoothing/en_kn_n2.txt)', 'method': 'Kneser-Ney', 'n': '2', 'temperature': '1.0', 'top_k': 'none', 'copied_5grams': 0.0, 'copied_6grams': 0.0}
+{'text': 'proza en (smoothing/en_kn_n3.txt)', 'method': 'Kneser-Ney', 'n': '3', 'temperature': '1.0', 'top_k': 'none', 'copied_5grams': 0.045, 'copied_6grams': 0.016}
+{'text': 'proza en (smoothing/en_laplace_n2.txt)', 'method': 'Laplace', 'n': '2', 'temperature': '1.0', 'top_k': 'none', 'copied_5grams': 0.0, 'copied_6grams': 0.0}
+{'text': 'proza en (smoothing/en_laplace_n3.txt)', 'method': 'Laplace', 'n': '3', 'temperature': '1.0', 'top_k': 'none', 'copied_5grams': 0.0, 'copied_6grams': 0.0}
+{'text': 'proza pl (smoothing/pl_kn_n2.txt)', 'method': 'Kneser-Ney', 'n': '2', 'temperature': '1.0', 'top_k': 'none', 'copied_5grams': 0.0, 'copied_6grams': 0.0}
+{'text': 'proza pl (smoothing/pl_kn_n3.txt)', 'method': 'Kneser-Ney', 'n': '3', 'temperature': '1.0', 'top_k': 'none', 'copied_5grams': 0.0, 'copied_6grams': 0.0}
+{'text': 'proza pl (smoothing/pl_laplace_n2.txt)', 'method': 'Laplace', 'n': '2', 'temperature': '1.0', 'top_k': 'none', 'copied_5grams': 0.0, 'copied_6grams': 0.0}
+{'text': 'proza pl (smoothing/pl_laplace_n3.txt)', 'method': 'Laplace', 'n': '3', 'temperature': '1.0', 'top_k': 'none', 'copied_5grams': 0.0, 'copied_6grams': 0.0}

@@ -1,0 +1,27 @@
+text,method,n,temperature,top_k,copied_5grams,copied_6grams
+proza en (level3/en_n1_100pct.txt),MLE,1,1.0,none,0.0,0.0
+proza en (level3/en_n2_100pct.txt),MLE,2,1.0,none,0.0,0.0
+proza en (level3/en_n3_100pct.txt),MLE,3,1.0,none,0.271,0.169
+proza pl (level3/pl_n1_100pct.txt),MLE,1,1.0,none,0.0,0.0
+proza pl (level3/pl_n2_100pct.txt),MLE,2,1.0,none,0.0,0.0
+proza pl (level3/pl_n3_100pct.txt),MLE,3,1.0,none,0.404,0.292
+proza en (sampling/en_kn_n3_k10.txt),Kneser-Ney,3,1.0,10,0.109,0.02
+proza en (sampling/en_kn_n3_k3.txt),Kneser-Ney,3,1.0,3,0.188,0.024
+proza en (sampling/en_kn_n3_k50.txt),Kneser-Ney,3,1.0,50,0.056,0.0
+proza en (sampling/en_kn_n3_T0.5.txt),Kneser-Ney,3,0.5,none,0.147,0.094
+proza en (sampling/en_kn_n3_T1.0.txt),Kneser-Ney,3,1.0,none,0.045,0.016
+proza en (sampling/en_kn_n3_T1.5.txt),Kneser-Ney,3,1.5,none,0.0,0.0
+proza pl (sampling/pl_kn_n3_k10.txt),Kneser-Ney,3,1.0,10,0.138,0.038
+proza pl (sampling/pl_kn_n3_k3.txt),Kneser-Ney,3,1.0,3,0.0,0.0
+proza pl (sampling/pl_kn_n3_k50.txt),Kneser-Ney,3,1.0,50,0.04,0.0
+proza pl (sampling/pl_kn_n3_T0.5.txt),Kneser-Ney,3,0.5,none,0.158,0.0
+proza pl (sampling/pl_kn_n3_T1.0.txt),Kneser-Ney,3,1.0,none,0.0,0.0
+proza pl (sampling/pl_kn_n3_T1.5.txt),Kneser-Ney,3,1.5,none,0.0,0.0
+proza en (smoothing/en_kn_n2.txt),Kneser-Ney,2,1.0,none,0.0,0.0
+proza en (smoothing/en_kn_n3.txt),Kneser-Ney,3,1.0,none,0.045,0.016
+proza en (smoothing/en_laplace_n2.txt),Laplace,2,1.0,none,0.0,0.0
+proza en (smoothing/en_laplace_n3.txt),Laplace,3,1.0,none,0.0,0.0
+proza pl (smoothing/pl_kn_n2.txt),Kneser-Ney,2,1.0,none,0.0,0.0
+proza pl (smoothing/pl_kn_n3.txt),Kneser-Ney,3,1.0,none,0.0,0.0
+proza pl (smoothing/pl_laplace_n2.txt),Laplace,2,1.0,none,0.0,0.0
+proza pl (smoothing/pl_laplace_n3.txt),Laplace,3,1.0,none,0.0,0.0
