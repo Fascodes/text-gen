@@ -2,7 +2,7 @@
 
 Przetwarzanie Języka Naturalnego, poziom **5.0**. Autorzy: *Nazwisko Imię, Nazwisko Imię* (uzupełnić).
 
-Pełne sprawozdanie z opisem algorytmów: [`report/sprawozdanie.pdf`](report/sprawozdanie.pdf).
+Pełne sprawozdanie z opisem algorytmów: [`sprawozdanie.pdf`](sprawozdanie.pdf).
 
 ## Teksty
 
@@ -40,7 +40,7 @@ outputs/
   level4/sampling/        {język}_kn_n3_T{t}.txt / _k{k}.txt
   level5/poems/           poems_{metoda}_n{n}.txt              — po 5 wierszy
 results/                  CSV z perplexity, odsetkiem kopiowania, statystykami losowania + wykresy PNG
-report/                   sprawozdanie (LaTeX + PDF)
+report/                   źródło sprawozdania (LaTeX); PDF w katalogu głównym
 ```
 
 Każdy wygenerowany plik zaczyna się nagłówkiem z `n`, metodą, seedem, `random_seed`, temperaturą i `top_k`

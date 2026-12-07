@@ -7,15 +7,15 @@
 \usepackage[margin=2.2cm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
-\usepackage{graphicx}
 \usepackage{float}
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 \usepackage{enumitem}
-\setlist{itemsep=2pt,topsep=4pt}
-\graphicspath{{../results/}}
-\newcommand{\cnt}{c}
-\newcommand{\Nplus}{N_{1+}}
+\setlist{itemsep=1pt,topsep=3pt}
+
+% Notatka: proste wyjaśnienie "cięższych" elementów, do przeczytania przy odpowiedzi ustnej
+\newcommand{\notka}[1]{\par\smallskip\noindent\fcolorbox{black!35}{yellow!12}{%
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule}\small\textbf{Notatka:} #1\end{minipage}}\par\smallskip}
 
 \title{Laboratorium 5 — generowanie tekstu modelami n-gramowymi\\\large Przetwarzanie Języka Naturalnego — sprawozdanie (poziom 5.0)}
 \author{Nazwisko Imię, Nazwisko Imię}
@@ -24,328 +24,168 @@
 \begin{document}
 \maketitle
 
-\noindent Kod, wszystkie wygenerowane teksty (\texttt{outputs/}) i surowe wyniki (\texttt{results/*.csv}) są
-w repozytorium. Każdy plik z tekstem ma nagłówek z~$n$, metodą, seedem, \texttt{random\_seed},
-temperaturą i~$k$ — wyniki są powtarzalne.
-
 \section{Teksty i preprocessing}
 
-\begin{table}[H]\centering\small
-\begin{tabular}{llr}
-\toprule
-Korpus & Źródło & Tokenów \\
-\midrule
-A. Conan Doyle, \emph{The Adventures of Sherlock Holmes} (EN) & Project Gutenberg \#1661 & 125\,595 \\
-B. Prus, \emph{Lalka}, t.\,I (PL) & Wolne Lektury & 148\,670 \\
-A. Mickiewicz — liryka (99 utworów) & Wolne Lektury & 32\,839 \\
-J. Słowacki — liryka i poematy (78 utworów) & Wolne Lektury & 80\,332 \\
-C. K. Norwid — liryka i \emph{Promethidion} (36 utworów) & Wolne Lektury & 12\,509 \\
-\bottomrule
-\end{tabular}
-\caption{Korpusy (wszystkie w domenie publicznej). Tokeny obejmują słowa i znaki interpunkcyjne.}
-\end{table}
-
-\noindent Preprocessing (\texttt{src/preprocess.py}):
 \begin{itemize}
-\item usunięcie nagłówków i stopek serwisów (licencja Gutenberga, ISBN, informacje o wydaniu Wolnych Lektur),
-spisu treści i tytułów rozdziałów (\emph{I.~A SCANDAL IN BOHEMIA}, \emph{I.~Jak wygląda firma\dots});
-\item proza: podział na akapity, a akapitów na zdania po \texttt{. ! ? …} (z~ewentualnym cudzysłowem
-zamykającym), z~listą skrótów, po których zdanie się nie kończy (\emph{Mr., Dr., np., św.}\dots);
-\item poezja: jednostką jest \textbf{wers} (niepusta linia); pomijamy numery części, linie z~samych symboli
-oraz linie dłuższe niż 20 słów (akapity prozy: przedmowy, przypisy); \emph{Anhelli} Słowackiego jest prozą
-poetycką, więc został wyłączony;
-\item lowercase, tokenizacja wyrażeniem regularnym: słowo (litery, także z~apostrofem lub łącznikiem w~środku:
-\emph{san-stefańskim}, \emph{holmes’s}), liczba albo \emph{pojedynczy znak interpunkcji jako osobny token};
-\item każde zdanie / wers dopełniamy $n-1$ tokenami \texttt{<s>} z~lewej i~jednym \texttt{</s>} z~prawej.
+\item \textbf{angielski:} A. Conan Doyle, \emph{The Adventures of Sherlock Holmes} (Gutenberg) — 126 tys. tokenów;
+\item \textbf{polski:} B. Prus, \emph{Lalka}, t.\,I (Wolne Lektury) — 149 tys. tokenów;
+\item \textbf{poezja:} liryka Mickiewicza (33 tys.), Słowackiego (80 tys.) i Norwida (12,5 tys.) — Wolne Lektury.
 \end{itemize}
-Słownik $V$ zawiera wszystkie tokeny treningowe, \texttt{</s>} i~\texttt{<unk>}, ale nie \texttt{<s>}
-(\texttt{<s>} jest tylko kontekstem — nigdy nie jest przewidywany).
+Usunęliśmy nagłówki i stopki serwisów (licencja, ISBN), spis treści i tytuły rozdziałów. Prozę dzielimy na
+zdania, poezję na wersy. Wszystko małymi literami, interpunkcja jako osobne tokeny, każde zdanie/wers otoczone
+\texttt{<s>} i \texttt{</s>}. Model zaimplementowaliśmy sami (\texttt{src/ngram.py}); dla MLE daje identyczne
+wyniki jak \texttt{nltk.lm}.
 
-\section{Algorytmy}\label{sec:alg}
+\section{Algorytmy}
 
-Model n-gramowy przybliża prawdopodobieństwo tekstu założeniem Markowa rzędu $n-1$:
+Model n-gramowy zakłada, że kolejne słowo zależy tylko od $n-1$ poprzednich słów (kontekstu $h$).
+
+\subsection*{MLE}
 \[
-P(w_1,\dots,w_T)=\prod_{i=1}^{T}P(w_i\mid w_1^{i-1})\approx\prod_{i=1}^{T}P(w_i\mid w_{i-n+1}^{i-1}),
+P_{\text{MLE}}(w\mid h)=\frac{c(h\,w)}{c(h)}
 \]
-czyli każde słowo zależy tylko od $n-1$ poprzednich (\emph{historii} $h=w_{i-n+1}^{i-1}$).
-Wszystkie trzy metody zaimplementowaliśmy sami (\texttt{src/ngram.py}); testy
-(\texttt{tests/test\_ngram.py}) sprawdzają, że dla każdego kontekstu rozkład sumuje się do 1 po $V$
-i~że MLE daje wyniki identyczne z~\texttt{nltk.lm.MLE}.
+\notka{to po prostu \emph{ułamek}: ile razy po kontekście $h$ stało słowo $w$, podzielone przez to, ile razy
+wystąpił kontekst. Przykład: „sherlock” wystąpiło 100 razy, z czego 95 razy dalej było „holmes” →
+$P=0{,}95$. \textbf{Wada:} czego nie było w treningu, dostaje $P=0$.}
 
-\subsection{MLE — estymator największej wiarygodności}
+\subsection*{Wygładzanie Laplace’a}
 \[
-P_{\text{MLE}}(w\mid h)=\frac{\cnt(h\,w)}{\cnt(h)},\qquad \cnt(h)=\sum_{v}\cnt(h\,v),
-\qquad\text{dla }n=1:\;P_{\text{MLE}}(w)=\frac{\cnt(w)}{N}.
+P_{\text{Lap}}(w\mid h)=\frac{c(h\,w)+1}{c(h)+|V|}\qquad(|V|\text{ — rozmiar słownika})
 \]
-Własnymi słowami: prawdopodobieństwo słowa po danym kontekście to po prostu ułamek wystąpień tego kontekstu,
-po których w~tekście treningowym rzeczywiście stało to słowo. Jest to estymator, który maksymalizuje
-prawdopodobieństwo danych treningowych — dlatego idealnie je „zapamiętuje”. Wada: każdy n-gram, którego nie
-było w~treningu, dostaje $P=0$, a kontekst, którego nie było, nie ma w~ogóle rozkładu. Przy generowaniu
-oznacza to, że model może iść tylko ścieżkami widzianymi w~książce (stąd przepisywanie), a przy ocenie —
-że jeden niewidziany n-gram w~tekście testowym daje $\log 0=-\infty$ i~nieskończoną perplexity.
+\notka{udajemy, że każdą parę „kontekst + słowo” widzieliśmy o jeden raz więcej, więc nic nie ma zera.
+\textbf{Problem:} słownik ma tysiące słów, więc tych sztucznych jedynek jest za dużo. Przykład: kontekst widziany
+3 razy, $|V|=8000$ — słowo, które naprawdę po nim stało, dostaje $2/8003\approx0{,}0002$ zamiast $1/3$.
+Model robi się prawie losowy.}
 
-\subsection{Wygładzanie Laplace’a (add-one)}
+\subsection*{Kneser-Ney (interpolowany)}
 \[
-P_{\text{Lap}}(w\mid h)=\frac{\cnt(h\,w)+1}{\cnt(h)+|V|}.
+P_{\text{KN}}(w\mid h)=\frac{\max\bigl(c(h\,w)-d,\;0\bigr)}{c(h)}\;+\;\gamma(h)\cdot P_{\text{KN}}(w\mid h'),
+\qquad \gamma(h)=\frac{d\cdot(\text{liczba różnych słów po }h)}{c(h)}
 \]
-Do licznika każdego możliwego n-gramu dodajemy 1 (jakbyśmy każdą kombinację „kontekst + słowo” widzieli raz
-więcej), a mianownik powiększamy o~$|V|$, żeby rozkład dalej sumował się do 1. Niewidziane n-gramy dostają
-małe, niezerowe prawdopodobieństwo $1/(\cnt(h)+|V|)$, a dla nieznanego kontekstu rozkład jest jednostajny $1/|V|$.
-Problem: przy $|V|$ rzędu tysięcy, a~$\cnt(h)$ rzędu kilku, dodane jedynki dominują nad prawdziwymi licznościami —
-Laplace zabiera obserwowanym n-gramom większość masy i~rozdaje ją równo wszystkim słowom
-(np. kontekst widziany 3 razy, $|V|=8000$: obserwowane słowo dostaje $2/8003$ zamiast $1/3$).
+$h'$ to kontekst krótszy o jedno słowo; $d=0{,}75$. W niższych rzędach zamiast zwykłych liczności używamy
+\emph{liczności kontynuacji}: w ilu różnych kontekstach słowo wystąpiło.
 
-\subsection{Interpolowane wygładzanie Kneser-Ney}
-Kneser-Ney łączy dwa pomysły. \textbf{(1) Dyskontowanie bezwzględne}: od każdej niezerowej liczności
-odejmujemy stałą $d\in(0,1)$ (u~nas $d=0{,}75$) — n-gramy widziane raz lub dwa razy są w~praktyce przeszacowane,
-a zabraną masę oddajemy rozkładowi niższego rzędu. \textbf{(2) Liczności kontynuacji}: w~rozkładach niższych
-rzędów nie pytamy „jak często słowo występuje”, tylko „\emph{w~ilu różnych kontekstach} występuje”.
-Klasyczny przykład: \emph{Francisco} jest częste, ale prawie zawsze po \emph{San}, więc jako kontynuacja
-nowego, nieznanego kontekstu jest mało prawdopodobne; słowo \emph{glasses} występuje rzadziej, ale po wielu
-różnych słowach — i~to ono powinno dostać więcej masy, gdy pełny kontekst zawodzi.
+\notka{trzy pomysły:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{odejmij trochę} ($d=0{,}75$) od każdej liczności — rzadkie n-gramy są przeszacowane;
+\item \textbf{oddaj zabraną masę krótszemu kontekstowi} (np. z trigramu do bigramu) — to $\gamma$;
+\item w krótszym kontekście liczy się \textbf{w ilu różnych miejscach} słowo występuje, a nie jak często.
+„Francisco” jest częste, ale prawie zawsze po „San”, więc w nowym kontekście jest mało prawdopodobne.
+\end{enumerate}
+Przykład: kontekst „pan” wystąpił 10 razy, po nim 4 różne słowa, w tym „ignacy” 6 razy:
+$\frac{6-0{,}75}{10}=0{,}525$, a $\gamma=\frac{0{,}75\cdot4}{10}=0{,}3$ — 30\% masy idzie do krótszego kontekstu.}
 
-Liczność kontynuacji n-gramu $u\,w$ (dla rzędów niższych niż najwyższy):
+\subsection*{Perplexity}
 \[
-\Nplus(\bullet\,u\,w)=\bigl|\{v:\cnt(v\,u\,w)>0\}\bigr|,
+\mathrm{PP}=\exp\Bigl(-\tfrac1N\textstyle\sum_{i}\ln P(w_i\mid h_i)\Bigr)
 \]
-czyli liczba różnych słów, które poprzedzały $u\,w$. Dla rzędu $k$ i~kontekstu $u$ (długości $k-1$) definiujemy
-\[
-\tilde c_k(u\,w)=\begin{cases}\cnt(u\,w)&k=n\ \text{(najwyższy rząd — zwykłe liczności)}\\
-\Nplus(\bullet\,u\,w)&k<n\ \text{(niższe rzędy — liczności kontynuacji)}\end{cases}
-\qquad \tilde c_k(u)=\sum_w \tilde c_k(u\,w).
-\]
-Prawdopodobieństwo liczone jest rekurencyjnie, od najkrótszego kontekstu:
-\[
-P_{\text{KN}}^{(k)}(w\mid u)=\underbrace{\frac{\max\bigl(\tilde c_k(u\,w)-d,\,0\bigr)}{\tilde c_k(u)}}_{\alpha:\ \text{część zdyskontowana}}
-+\;\gamma(u)\cdot P_{\text{KN}}^{(k-1)}(w\mid u'),
-\qquad
-\gamma(u)=\frac{d\cdot\bigl|\{w':\tilde c_k(u\,w')>0\}\bigr|}{\tilde c_k(u)},
-\]
-gdzie $u'$ to kontekst $u$ bez pierwszego słowa. Waga $\gamma(u)$ to dokładnie suma odjętych dyskontów
-($d$ razy liczba różnych kontynuacji), więc rozkład sumuje się do 1. Jeśli kontekst $u$ nie wystąpił
-($\tilde c_k(u)=0$), całe prawdopodobieństwo przechodzi na rząd niższy:
-$P_{\text{KN}}^{(k)}(w\mid u)=P_{\text{KN}}^{(k-1)}(w\mid u')$. Podstawą rekurencji jest rozkład
-unigramów kontynuacji interpolowany z~rozkładem jednostajnym (dzięki temu \texttt{<unk>} i~rzadkie słowa
-mają $P>0$):
-\[
-P_{\text{KN}}^{(1)}(w)=\frac{\max\bigl(\Nplus(\bullet\,w)-d,0\bigr)}{\sum_{w'}\Nplus(\bullet\,w')}
-+\frac{d\cdot|\{w':\Nplus(\bullet\,w')>0\}|}{\sum_{w'}\Nplus(\bullet\,w')}\cdot\frac{1}{|V|}.
-\]
-„Interpolowany” oznacza, że rozkład niższego rzędu jest dodawany zawsze (z~wagą $\gamma$), a nie tylko wtedy,
-gdy wyższy rząd nie zna słowa (to byłby wariant z~\emph{backoffem}). Różnica względem
-\texttt{nltk.lm.KneserNeyInterpolated}: w~nltk podstawą rekurencji jest od razu $1/|V|$ (bez unigramów
-kontynuacji), a liczności kontynuacji są liczone przeglądaniem wszystkich n-gramów przy każdym zapytaniu
-(zmierzyliśmy ok.\ 8~minut na perplexity jednego modelu trigramowego), dlatego użyliśmy własnej implementacji.
+\notka{mówi, \textbf{między iloma słowami model się waha} w każdym kroku. PP = 70 → tak, jakby za każdym razem
+wybierał spośród 70 równie prawdopodobnych słów. \textbf{Im mniej, tym lepiej.} Jeśli choć jedno słowo testowe
+ma $P=0$, to $\ln 0=-\infty$ i PP $=\infty$ — tak dzieje się w MLE.}
 
-\subsection{Perplexity i strategie losowania}
-\[
-\mathrm{PP}=\exp\Bigl(-\frac1N\sum_{i=1}^{N}\ln P(w_i\mid h_i)\Bigr),
-\]
-gdzie $N$ to liczba przewidywanych tokenów (słowa i~\texttt{</s>}, bez \texttt{<s>}). PP to „efektywna liczba
-równie prawdopodobnych słów”, między którymi model waha się w~każdym kroku — im mniej, tym lepiej.
+\subsection*{Strategie losowania}
+\textbf{Temperatura:} $p_i'\propto p_i^{1/T}$. \quad \textbf{Top-$k$:} losujemy tylko spośród $k$ najbardziej
+prawdopodobnych słów.
+\notka{rozkład $[0{,}5;\;0{,}3;\;0{,}2]$: przy $T=0{,}5$ robi się $[0{,}66;\;0{,}24;\;0{,}10]$ (wygrywa najczęstsze
+słowo — tekst nudny, powtarzalny), przy $T=2$ — $[0{,}42;\;0{,}32;\;0{,}26]$ (wszystko podobnie prawdopodobne —
+chaos). Top-$k$ odcina „ogon” absurdalnych słów, ale zostawia wybór.}
 
-Generowanie: zaczynamy od kontekstu \texttt{<s>}$^{n-1}$ + seed i~losujemy kolejne tokeny z~rozkładu
-$P(\cdot\mid h)$; po wylosowaniu \texttt{</s>} kontekst wraca do \texttt{<s>}$^{n-1}$ (nowe zdanie).
-Token \texttt{<unk>} jest wykluczony. Rozkład modyfikujemy:
-\begin{itemize}
-\item \textbf{temperatura} $T$: $\;p_i'\propto p_i^{1/T}$ (równoważnie $\mathrm{softmax}(\ln p_i/T)$).
-$T<1$ wyostrza rozkład (częste słowa jeszcze częstsze), $T>1$ go spłaszcza, $T\to0$ to wybór zachłanny;
-\item \textbf{top-$k$}: zerujemy wszystkie poza $k$ najbardziej prawdopodobnymi tokenami i~renormalizujemy.
-\end{itemize}
+\section{Poziom 3.0 — MLE, n = 1, 2, 3}
 
-\section{Poziom 3.0 — MLE, \texorpdfstring{$n=1,2,3$}{n=1,2,3}, różne ilości tekstu}
-
-Seed: \emph{sherlock holmes} (EN) i~\emph{pan ignacy} (PL) — oba występują już w~pierwszych 10\% książek;
-\texttt{random\_seed}=42; 100 tokenów (bez \texttt{</s>}) z~każdego z~24 modeli. Pliki:
-\texttt{outputs/level3/}, np.\ \texttt{pl\_n3\_010pct.txt} (język, $n$, część tekstu). Przykłady (100\% tekstu):
+Seed: \emph{sherlock holmes} / \emph{pan ignacy}, \texttt{random\_seed}=42, 100 słów, pliki w
+\texttt{outputs/level3/}. Przykłady (model uczony na 100\% tekstu):
 
 \begin{quote}\small
-\textbf{EN, n=1:} Sherlock holmes the his two scribble. “that the horner foremost with orders this his and major.
-Through often that famous “we the against i, right surprise…\\[3pt]
-\textbf{EN, n=2:} Sherlock holmes rose from the present,” “could meet him very peculiar to know all right, which
-occasionally predominated in which we shall call in a crown inn of work.\\[3pt]
-\textbf{EN, n=3:} Sherlock holmes stepped briskly into the back yard and upon the mud-bank what they stole. I love and
-gratitude which she had written my note, leaning back in one of those great elemental forces which shriek at
-mankind through the ventilator…\\[3pt]
-\textbf{PL, n=2:} Pan ignacy trzech lat upłynęło na drabinkę, ubrano w dziwnie przypatrywał się za prędko — nie
-kobieta już całkiem z pokoju odciętym od załatwienia jakiegoś wielkiego aktora.\\[3pt]
-\textbf{PL, n=3:} Pan ignacy ucieka z sieni zawołał: „pokaż mi twoje włosy, śniadą twarz, otoczona pękami siwych
-włosów pod brodą. […] Wokulski wstrząsnął się. I bez błędu zsumował dwie duże kolumny cyfr długich jak nowy
-świat i krakowskie przedmieście!
+\textbf{n=1:} Sherlock holmes the his two scribble. “that the horner foremost with orders this his and major…\\
+\textbf{n=2:} Pan ignacy trzech lat upłynęło na drabinkę, ubrano w dziwnie przypatrywał się za prędko…\\
+\textbf{n=3:} Sherlock holmes stepped briskly into the back yard and upon the mud-bank what they stole.
 \end{quote}
 
-\noindent\textbf{Od jakiego $n$ tekst brzmi poprawnie?} Unigramy to sałatka słów losowanych wg częstości.
-Bigramy dają poprawne \emph{pary} słów, ale nie zdania — po polsku wyraźnie gorzej (brak zgody przypadka
-i~rodzaju dalej niż o~jedno słowo). Od $n=3$ tekst lokalnie brzmi jak książka: fragmenty po kilka–kilkanaście
-słów są gramatyczne, ale całość nie ma sensu (wątki skaczą co kilka słów).
-
-\noindent\textbf{Czy model przepisuje książkę?} Tak — mierzymy to odsetkiem 5-gramów słów wygenerowanego
-tekstu, które występują dosłownie w~danych treningowych (średnia z~10 próbek po 100 słów):
+\begin{itemize}
+\item \textbf{Od jakiego n tekst brzmi poprawnie?} Od $n=3$. Unigramy to sałatka słów, bigramy — poprawne pary
+słów, ale nie zdania.
+\item \textbf{Czy model przepisuje książkę?} Trigram — tak (tabela niżej). Przy 10\% tekstu przepisuje całe zdania,
+np. \emph{„Sherlock holmes staggered back, white with chagrin and surprise”}.
+\item \textbf{Ilość tekstu:} im więcej danych, tym mniej przepisywania. Po polsku kopiowania jest więcej, bo przez
+odmianę słów każdy kontekst występuje rzadziej.
+\end{itemize}
 
 \begin{table}[H]\centering\small
-\begin{tabular}{rrrrrrrrr}
+\begin{tabular}{lcccc}
 \toprule
-& \multicolumn{4}{c}{angielski} & \multicolumn{4}{c}{polski}\\
-\cmidrule(lr){2-5}\cmidrule(lr){6-9}
-część tekstu & słownik & $n=1$ & $n=2$ & $n=3$ & słownik & $n=1$ & $n=2$ & $n=3$\\
+część tekstu & 10\% & 50\% & 80\% & 100\% \\
 \midrule
-10\%  & 2\,259 & 0\% & 0{,}4\% & \textbf{48\%} & 4\,629  & 0\% & 3{,}1\% & \textbf{63\%}\\
-50\%  & 5\,882 & 0\% & 0\%    & 34\% & 14\,690 & 0\% & 0{,}8\% & 45\%\\
-80\%  & 7\,545 & 0\% & 0{,}3\% & 23\% & 19\,617 & 0\% & 0{,}8\% & 44\%\\
-100\% & 8\,299 & 0\% & 0{,}2\% & 22\% & 22\,094 & 0\% & 0\%    & 39\%\\
+angielski, n=3 & 48\% & 34\% & 23\% & 22\% \\
+polski, n=3    & 63\% & 45\% & 44\% & 39\% \\
 \bottomrule
 \end{tabular}
-\caption{MLE: odsetek skopiowanych 5-gramów słów (\texttt{results/level3\_copied.csv}).}
+\caption{MLE n=3: odsetek 5-gramów tekstu skopiowanych z książki (średnia z 10 próbek). Dla n=1 i 2: 0–3\%.}
 \end{table}
 
-\begin{figure}[H]\centering
-\includegraphics[width=0.72\textwidth]{copied_vs_fraction.png}
-\end{figure}
+\section{Poziom 4.0 — wygładzanie, perplexity, losowanie}
 
-Trigram uczony na 10\% tekstu przepisuje całe zdania (\emph{„Sherlock holmes staggered back, white with chagrin
-and surprise”} — dosłownie z~\emph{A Scandal in Bohemia}): większość dwuwyrazowych kontekstów ma tylko jedną
-kontynuację, więc MLE nie ma wyboru. Im więcej tekstu, tym więcej kontynuacji na kontekst i~tym mniej
-kopiowania. Po polsku kopiowania jest więcej: bogata fleksja rozbija te same słowa na wiele form (słownik PL
-jest 2,7$\times$ większy przy podobnej liczbie tokenów), więc konteksty są rzadsze. Dla $n=1,2$ ilość danych
-prawie nie zmienia jakości — ogranicza ją długość kontekstu, nie dane.
-
-\section{Poziom 4.0 — wygładzanie, perplexity, strategie losowania}
-
-\subsection{Teksty z wygładzaniem}
-\begin{quote}\small
-\textbf{EN, Laplace, n=3:} Sherlock holmes shapeless hound supplier rate bitter whither security side-table cadaverous
-imbecility frost undue pictures splendid hunt…\\[3pt]
-\textbf{EN, KN, n=3:} Sherlock holmes stuck his small observation,” said jones, it is true that was it. But thirty mr.
-Holmes me to say and for a doctor does not when i got get away…\\[3pt]
-\textbf{PL, KN, n=3:} Pan ignacy szykanę dziesięciu tysięcy rubli, że to ten dom bułki i znikła klatki prędko opuścił
-i tym, że przed sobą kobietę… — dobrze.
-\end{quote}
-Laplace dla $n=3$ generuje losowe słowa bez interpunkcji: większość kontekstów jest widziana kilka razy,
-a dodane jedynki ($|V|\approx8$--$22$ tys.) stanowią wtedy ponad 99\% masy rozkładu, który staje się prawie
-jednostajny; po pierwszym „nietypowym” słowie kontekst jest już niewidziany i~rozkład jest dokładnie $1/|V|$.
-Kneser-Ney daje tekst porównywalny z~MLE $n=2$–$3$, ale z~nowymi połączeniami (kopiuje tylko 0–5\% 5-gramów).
-
-\subsection{Perplexity}
-Trening na pierwszych 90\% tekstu (po zdaniach), test na ostatnich 10\%. Wspólny słownik dla wszystkich
-modeli danego języka: słowa o~liczności $<2$ w~części treningowej zamienione na \texttt{<unk>}
-(EN: $|V|=4\,194$, 6,7\% tokenów testowych to \texttt{<unk>}; PL: $|V|=8\,165$, 14,1\% \texttt{<unk>}).
-Test: 13\,207 (EN) i~16\,087 (PL) przewidywanych tokenów.
+\textbf{Perplexity:} trening na pierwszych 90\% tekstu, test na ostatnich 10\%; słowa występujące raz zamienione
+na \texttt{<unk>} (ten sam słownik dla wszystkich modeli).
 
 \begin{table}[H]\centering\small
-\begin{tabular}{lrrrrrr}
+\begin{tabular}{lcccccc}
 \toprule
 & \multicolumn{3}{c}{angielski} & \multicolumn{3}{c}{polski}\\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}
 metoda & $n=1$ & $n=2$ & $n=3$ & $n=1$ & $n=2$ & $n=3$\\
 \midrule
-MLE & 245{,}5 & $\infty$ (19\%) & $\infty$ (53\%) & 254{,}9 & $\infty$ (24\%) & $\infty$ (56\%)\\
-Laplace & 248{,}1 & 344{,}5 & 1463{,}1 & 260{,}0 & 569{,}8 & 2570{,}4\\
-Kneser-Ney ($d=0{,}75$) & — & 74{,}3 & \textbf{67{,}4} & — & 97{,}0 & \textbf{95{,}7}\\
+MLE        & 246 & $\infty$ & $\infty$ & 255 & $\infty$ & $\infty$\\
+Laplace    & 248 & 344 & 1463 & 260 & 570 & 2570\\
+Kneser-Ney & —   & 74  & \textbf{67} & — & 97 & \textbf{96}\\
 \bottomrule
 \end{tabular}
-\caption{Perplexity na ostatnich 10\% tekstu. W nawiasach: odsetek tokenów testowych, którym MLE przypisuje
-$P=0$. Dla $n=4$: Laplace 2453,8 / 4408,7, KN 69,6 / 99,5 (EN/PL).}
+\caption{Perplexity na ostatnich 10\% tekstu (mniej = lepiej).}
 \end{table}
 
-\begin{figure}[H]\centering
-\includegraphics[width=\textwidth]{perplexity.png}
-\end{figure}
-
-\noindent Interpretacja:
 \begin{itemize}
-\item \textbf{MLE ma nieskończoną perplexity dla $n\ge2$} — to oczekiwany wynik, nie błąd: już dla bigramów
-19\% (EN) / 24\% (PL) tokenów testowych pojawia się po kontekście, po którym w~treningu nigdy nie wystąpiły,
-więc $P=0$, $\ln P=-\infty$. Dla trigramów to ponad połowa tokenów. Unigramowe MLE ma skończoną PP tylko
-dzięki \texttt{<unk>} — bez zamiany rzadkich słów każde nowe słowo dałoby $P=0$.
-\item \textbf{Laplace jest gorszy od unigramu i~pogarsza się ze wzrostem $n$}: im dłuższy kontekst, tym mniejsze
-$\cnt(h)$ i~tym większy udział sztucznych jedynek. Rozkład zbliża się do $1/|V|$, a obserwowane n-gramy dostają
-za mało masy.
-\item \textbf{Kneser-Ney jest zdecydowanie najlepszy} (3,6$\times$ niższa PP niż unigram EN, 2,7$\times$ PL).
-Trigram jest lepszy od bigramu, ale tylko nieznacznie, a 4-gram już gorszy — przy ok.\ 120--130 tys. tokenów
-dłuższe konteksty są zbyt rzadkie. Wyższa PP dla polskiego wynika z~fleksji (większy słownik, więcej
-\texttt{<unk>}, rzadsze konteksty).
-\item Wpływ dyskontu $d$ (KN, $n=3$): $d=0{,}25/0{,}5/0{,}75/0{,}9$ daje PP 105,9 / 77,2 / 67,4 / 66,5 (EN)
-i~160,1 / 112,7 / 95,7 / 92,8 (PL). Przy małym korpusie opłaca się oddać dużo masy niższym rzędom.
+\item \textbf{MLE = $\infty$} — oczekiwany wynik: dla bigramów 19\% (EN) / 24\% (PL) słów testowych pojawia się
+po kontekście, po którym w treningu nigdy nie wystąpiły, więc mają $P=0$.
+\item \textbf{Laplace} pogarsza się z $n$ — jest nawet gorszy niż unigram (za dużo sztucznych jedynek).
+Generuje praktycznie losowe słowa.
+\item \textbf{Kneser-Ney} jest najlepszy, a najlepsze jest $n=3$.
 \end{itemize}
 
-\subsection{Strategie losowania}
-Najlepszy model w~obu językach: \textbf{Kneser-Ney, $n=3$}. Wygenerowaliśmy teksty z~$T\in\{0{,}5;1{,}0;1{,}5\}$
-oraz top-$k$ z~$k\in\{3,10,50\}$ (\texttt{outputs/level4/sampling/}). Żeby porównanie nie zależało od jednej
-próbki, statystyki uśredniliśmy po 10 ziarnach losowości: \emph{kopie} — odsetek skopiowanych 5-gramów,
-\emph{distinct-1/2} — odsetek różnych słów / bigramów (różnorodność), $\overline{\ln P}$ — średnie
-log-prawdopodobieństwo tokenu wg modelu (przewidywalność).
-
-\begin{table}[H]\centering\small
-\begin{tabular}{lrrrrrrrr}
-\toprule
-& \multicolumn{4}{c}{angielski} & \multicolumn{4}{c}{polski}\\
-\cmidrule(lr){2-5}\cmidrule(lr){6-9}
-ustawienie & kopie & dist-1 & dist-2 & $\overline{\ln P}$ & kopie & dist-1 & dist-2 & $\overline{\ln P}$\\
-\midrule
-$T=0{,}5$ & 16\% & 0,62 & 0,91 & $-2{,}1$ & 16\% & 0,71 & 0,95 & $-2{,}2$\\
-$T=1{,}0$ & 1\%  & 0,82 & 0,99 & $-4{,}2$ & 0\%  & 0,88 & 1,00 & $-4{,}9$\\
-$T=1{,}5$ & 0\%  & 0,98 & 1,00 & $-8{,}6$ & 0\%  & 0,99 & 1,00 & $-9{,}7$\\
-top-3     & 13\% & 0,57 & 0,83 & $-2{,}0$ & 9\%  & 0,55 & 0,84 & $-2{,}1$\\
-top-10    & 11\% & 0,68 & 0,97 & $-2{,}3$ & 8\%  & 0,68 & 0,96 & $-2{,}4$\\
-top-50    & 4\%  & 0,71 & 0,97 & $-2{,}9$ & 8\%  & 0,77 & 0,99 & $-2{,}9$\\
-\bottomrule
-\end{tabular}
-\caption{Strategie losowania dla KN $n=3$ (\texttt{results/sampling\_stats.csv}), średnie z 10 próbek.}
-\end{table}
-
+\textbf{Losowanie} (Kneser-Ney, $n=3$; pliki w \texttt{outputs/level4/sampling/}):
 \begin{quote}\small
-\textbf{EN, $T=0{,}5$:} Sherlock holmes had been quite willing to undergo the wedding. “‘that is the first and have this
-money, and we were to be a. “you will excuse me, and his eyes, and i was not a word or a detective in him.\\[3pt]
-\textbf{EN, $T=1{,}5$:} Sherlock holmes staggering in their probability as world-wide set souls book hudson gesture
-upstairs over the hunt creature mantelpiece almost taketh pit side-whiskers…\\[3pt]
-\textbf{PL, top-3:} Pan ignacy. — nie, uczą się w duchu, że w tej chwili, kiedy pan ignacy. — a… — a jeżeli jest,
-ale… — a jeżeli nie chcesz? — nie mam pretensji.\\[3pt]
-\textbf{PL, top-50:} Pan ignacy przez dziurkę w oczy, że to są. W tym razie powinienem wziąć na nią, wciąż pisał
-w księdze za to tylko chwilę.
+\textbf{T=0,5:} Sherlock holmes had been quite willing to undergo the wedding. “you will excuse me, and his eyes,
+and i was not a word…\\
+\textbf{T=1,5:} Sherlock holmes staggering in their probability as world-wide set souls book hudson gesture…\\
+\textbf{top-3:} Pan ignacy. — nie, uczą się w duchu, że w tej chwili, kiedy pan ignacy. — a… — a jeżeli jest, ale…\\
+\textbf{top-50:} Pan ignacy przez dziurkę w oczy, że to są. W tym razie powinienem wziąć na nią, wciąż pisał
+w księdze…
 \end{quote}
-
-\noindent Niska temperatura i~małe $k$ dają tekst „bezpieczny”, gramatyczny, ale monotonny: te same frazy
-wracają w~kółko (\emph{„i have a little… i am afraid…”}, \emph{„— a… — a… — nie, nie wiem”}), a odsetek
-kopiowania rośnie, bo model trzyma się najczęstszych ścieżek z~książki. $T=1{,}5$ spłaszcza rozkład tak, że
-zaczyna dominować ogon (rzadkie słowa z~rozkładu niższego rzędu) — powstaje sałatka słów bez interpunkcji
-(średnia „długość zdania” 63--65 tokenów, bo \texttt{</s>} prawie nie jest losowane). $T=1$ jest uczciwym
-próbkowaniem z~modelu, ale KN przypisuje ogonowi sporo masy, więc tekst jest mniej spójny niż przy top-$k$.
-\textbf{Najlepszy kompromis: top-$k$ z~$k\approx10$--$50$} (albo $T\approx0{,}7$): odcinamy absurdalny ogon,
-zachowując różnorodność (dist-2 $\approx0{,}97$) i~niski odsetek kopiowania.
+Niska temperatura i małe $k$: tekst poprawny, ale powtarzalny i częściej skopiowany z książki (ok. 10–16\%
+5-gramów). $T=1{,}5$: losowe słowa. \textbf{Najlepiej: top-$k$ z $k\approx10$–$50$.}
 
 \section{Poziom 5.0 — poezja}
 
-\subsection{Modele i wiersze}
-Korpusy: Mickiewicz, Słowacki, Norwid osobno oraz wszyscy razem (\emph{all}; 17\,692 wersy, 125\,680 tokenów).
-Jednostką jest wers. Wygenerowaliśmy po 5 wierszy (po 6 wersów) trzema metodami:
-\begin{itemize}
-\item \textbf{słowny Kneser-Ney}, $n=3$, $T=0{,}7$;
-\item \textbf{znakowy Kneser-Ney}, $n=7$, $T=0{,}7$ — ten sam kod, ale tokenami są pojedyncze znaki
-(z~odstępami i~interpunkcją), a $n=7$ oznacza kontekst 6 znaków ($|V|\approx80$);
-\item \textbf{markovify} (\texttt{NewlineText}, \texttt{state\_size=2}) — łańcuch Markowa na słowach
-z~MLE (losowanie wprost z~liczności) i~wbudowanym testem oryginalności: odrzuca zdania, które pokrywają się
-z~którymkolwiek wersem źródła w~$>70\%$ lub zawierają z~niego 15 kolejnych słów.
-\end{itemize}
-Wiersze 1--3 pochodzą z~modeli jednego autora (Mickiewicz, Słowacki, Norwid), 4--5 z~modelu \emph{all};
-\texttt{random\_seed} = 43--47, seed = początek wersu (\texttt{<s>}). W~modelach n-gramowych
-dopóki wers ma mniej niż 4 słowa (20 znaków), $P(\texttt{</s>})=0$ — bez tego model często kończył wers po
-jednym słowie i~przecinku (w~poezji \texttt{</s>} bardzo często następuje po przecinku).
-Wszystkie 15 wierszy: \texttt{outputs/level5/poems/}. Przykłady:
+Jednostką jest wers. Po 5 wierszy (po 6 wersów, pliki w \texttt{outputs/level5/poems/}) trzema metodami:
+\textbf{słowny Kneser-Ney} ($n=3$), \textbf{znakowy Kneser-Ney} ($n=7$) i \textbf{markovify}
+(\texttt{state\_size=2}). Wiersze 1–3: po jednym autorze, 4–5: wszyscy autorzy razem.
 
+\notka{\textbf{model znakowy} — ten sam algorytm, ale „słowami” są pojedyncze litery: przewiduje następną literę
+na podstawie 6 poprzednich. Dzięki temu tworzy nowe słowa (np. „srożejskie”).
+\textbf{markovify} — gotowa biblioteka, łańcuch Markowa na słowach (to samo co MLE) i dodatkowo odrzuca zdania
+zbyt podobne do oryginału.}
+
+\medskip
 \begin{minipage}[t]{0.31\textwidth}\small\raggedright
 \textbf{Słowny KN (Słowacki)}\\[2pt]
 A ja, z ciała nie chciałem odmiany.\\
 Za nami…” — a w tłumie,\\
 Bo to jest ogar!\\
 Że mię ukochał i nazwał eolionem;\\
-I księżyc zapłoniony koło mnie, który nie ma wyrazów i z wielką pokorą wielkiego człowieka\\
 I nie wiem, że w gromach nie pęknie,
 \end{minipage}\hfill
 \begin{minipage}[t]{0.31\textwidth}\small\raggedright
 \textbf{Znakowy KN (wszyscy)}\\[2pt]
 W głębiej wypadli na wale,\\
 Patrzył po mnie krążył w chatce mędrców naszej wiary,\\
-Powieki, basza nad porogiem przy te wszystkie gwałtownej drodzenia w wiecznie do grzecznej dumne opoka,\\
 Lecz jakim zachodnie — lecz nie srożejskie się w parowy\\
 Coś ty jeszcze wystrzały sobie zadumane się kona,
 \end{minipage}\hfill
@@ -354,81 +194,38 @@ Coś ty jeszcze wystrzały sobie zadumane się kona,
 Gdzie tyle górnych duchów dziś na te pióra\\
 I zdało mi się mgliste zdawało i grube\\
 Może złocista, jasna od wystrzałów,\\
-Chciałbym powiedzieć… w myślach świat miał wroga.\\
-A żem dostatnia i młoda para przysięgi powtarza.\\
 Jeśli je patrzeć na wolne narody,
 \end{minipage}
 
-\medskip
-\noindent Słowny KN tworzy wersy z~poprawnych lokalnie fraz w~stylu autora (\emph{gromy}, \emph{duch},
-\emph{księżyc} u~Słowackiego), ale z~przypadkowymi skupiskami interpunkcji. Model znakowy potrafi
-\emph{tworzyć nowe słowa} (\emph{srożejskie}, \emph{drodzenia}) — czasem brzmiące jak archaizmy, czasem
-błędne — za to nie ma słownika i~nie zna \texttt{<unk>}. Markovify daje najbardziej „poetyckie” i~spójne
-wersy, ale to dlatego, że w~większym stopniu skleja długie fragmenty oryginału (wiersz powyżej: 39\%
-skopiowanych 5-gramów; wiersze markovify mają 14--39\%). Słowny KN przy $T=0{,}7$ kopiuje 0--25\% 5-gramów
-w~zależności od wiersza (niższa temperatura = więcej kopiowania), znakowy KN — 0\% we wszystkich pięciu.
-Najsłabiej brzmią wiersze z~modelu Norwida: 12,5 tys. tokenów to za mało, by model nauczył się czegoś więcej
-niż najczęstszych połączeń.
+\subsection*{Odsetek skopiowanych n-gramów}
+\notka{bierzemy każde 5 kolejnych słów wygenerowanego tekstu i sprawdzamy, czy taki fragment występuje
+dosłownie w źródle. 50\% = połowa tekstu to kawałki przepisane z oryginału. Mało = tekst oryginalny.}
 
-\subsection{Odsetek skopiowanych n-gramów}
-Dla każdego tekstu liczymy, jaka część jego 5-gramów (6-gramów) \emph{słów} (bez interpunkcji, w~obrębie
-zdań/wersów) występuje dosłownie w~tekście źródłowym. Poezja: średnia z~20 wierszy na konfigurację, korpus
-\emph{all}, $T=1$.
-
-\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
-\begin{tabular}{llrr@{\hspace{2.5em}}llrr}
+\begin{table}[H]\centering\small
+\begin{tabular}{llcc}
 \toprule
-\multicolumn{4}{c}{poezja (średnia z 20 wierszy)} & \multicolumn{4}{c}{proza (100 słów, 100\% tekstu)}\\
-\cmidrule(r{2.5em}){1-4}\cmidrule(l){5-8}
-metoda & $n$ & 5-gr. & 6-gr. & metoda & $n$ & EN 5/6-gr. & PL 5/6-gr.\\
+metoda & $n$ & 5-gramy & 6-gramy\\
 \midrule
-słowny MLE & 2 & 0\% & 0\% & MLE & 1 & 0 / 0\% & 0 / 0\%\\
-słowny MLE & 3 & 41\% & 25\% & MLE & 2 & 0 / 0\% & 0 / 0\%\\
-słowny MLE & 4 & \textbf{96\%} & \textbf{92\%} & MLE & 3 & 27 / 17\% & 40 / 29\%\\
-słowny KN & 2 & 0\% & 0\% & Laplace & 2 & 0 / 0\% & 0 / 0\%\\
-słowny KN & 3 & 1\% & 0\% & Laplace & 3 & 0 / 0\% & 0 / 0\%\\
-słowny KN & 4 & 3\% & 1\% & KN & 2 & 0 / 0\% & 0 / 0\%\\
-znakowy MLE & 5 / 7 / 9 & 0 / 0 / 14\% & 0 / 0 / 11\% & KN & 3 & 5 / 2\% & 0 / 0\%\\
-znakowy KN & 5 / 7 / 9 & 0 / 0 / 0\% & 0 / 0 / 0\% & KN, $T=0{,}5$ & 3 & 15 / 9\% & 16 / 0\%\\
-markovify & 1 / 2 / 3 & 0 / 22 / 51\% & 0 / 8 / 29\% & KN, top-3 & 3 & 19 / 2\% & 0 / 0\%\\
-markovify bez testu & 2 / 3 & 46 / 93\% & 31 / 89\% & KN, top-10 & 3 & 11 / 2\% & 14 / 4\%\\
+słowny MLE & 2 / 3 / 4 & 0 / 41 / \textbf{96}\% & 0 / 25 / \textbf{92}\%\\
+słowny Kneser-Ney & 2 / 3 / 4 & 0 / 1 / 3\% & 0 / 0 / 1\%\\
+znakowy Kneser-Ney & 5 / 7 / 9 & 0 / 0 / 0\% & 0 / 0 / 0\%\\
+markovify & 1 / 2 / 3 & 0 / 22 / 51\% & 0 / 8 / 29\%\\
 \bottomrule
 \end{tabular}
-\caption{Odsetek skopiowanych 5- i 6-gramów słów (\texttt{results/copied\_ngrams\_poetry.csv},
-\texttt{results/copied\_ngrams\_prose.csv}). Wartości dla prozy pochodzą z~pojedynczych tekstów
-(ok.\ 50 5-gramów), więc są zaszumione — por.\ średnie w~tabelach z~poziomów 3.0 i~4.0.}
+\caption{Poezja (wszyscy autorzy), średnia z 20 wierszy na metodę.}
 \end{table}
 
-\noindent Wnioski z~tabeli:
-\begin{itemize}
-\item W~MLE kopiowanie rośnie skokowo z~$n$: słowny 4-gram MLE na poezji to w~96\% recytacja (dłuższe
-konteksty w~korpusie 126 tys. tokenów są prawie zawsze unikalne). Markovify to też MLE — z~\texttt{state\_size=3}
-bez testu oryginalności kopiuje 93\% 5-gramów; wbudowany test obniża to do 51\%, ale nie eliminuje.
-\item Kneser-Ney prawie nie kopiuje (0--3\%), bo zawsze miesza rozkład z~niższymi rzędami — nawet kontekst
-z~jedną kontynuacją oddaje część masy innym słowom.
-\item Model znakowy kopiuje słowa dopiero przy dużym $n$: 8 znaków kontekstu ($n=9$) to ok.\ 1--1,5 słowa,
-więc znakowy MLE $n=9$ zaczyna odtwarzać fragmenty (14\%), a $n\le7$ — nie, ale tworzy wtedy nieistniejące słowa.
-\item Obniżenie temperatury i~małe $k$ zwiększają kopiowanie także w~KN (do ok.\ 15\%).
-\end{itemize}
+MLE przy większym $n$ po prostu recytuje źródło. Kneser-Ney prawie nic nie kopiuje, bo zawsze miesza rozkład
+z krótszym kontekstem. Markovify daje najładniejsze wersy, ale dlatego, że skleja dłuższe fragmenty oryginału.
 
 \section{Wnioski}
 \begin{itemize}
-\item \textbf{Poprawność rośnie z~$n$, oryginalność maleje.} $n=1$ — sałatka słów; $n=2$ — poprawne pary słów;
-$n=3$ — lokalnie poprawne zdania. Przy MLE $n=3$ oznacza jednak przepisywanie 20--60\% 5-gramów
-(tym więcej, im mniej danych i~im bogatsza fleksja), a $n=4$ to prawie czysta recytacja.
-\item \textbf{MLE nie nadaje się do oceny modelu} (nieskończona perplexity dla $n\ge2$), a \textbf{Laplace psuje
-model} przy dużym słowniku — jest gorszy niż unigram. \textbf{Kneser-Ney} ma najniższą perplexity
-(67 EN / 96 PL dla $n=3$) i~praktycznie nie kopiuje.
-\item \textbf{Najlepszy kompromis między poprawnością a~oryginalnością: Kneser-Ney, $n=3$, z~top-$k$
-($k\approx10$--$50$) albo $T\approx0{,}7$.} Tekst jest lokalnie gramatyczny, różnorodny (dist-2 $\approx0{,}97$),
-a~skopiowanych 5-gramów jest kilka--kilkanaście procent zamiast 20--60\% w~MLE. Wyższe $n$ nie pomaga przy
-korpusach rzędu 100 tys. słów.
-\item Dla poezji: słowny KN $n=3$ — dobry kompromis; znakowy KN $n=7$ — najbardziej oryginalny, ale
-z~neologizmami; markovify — najładniejsze wersy kosztem dużego kopiowania (22\% 5-gramów mimo testu
-oryginalności). Żaden z~modeli nie utrzymuje rymu, metrum ani sensu w~skali całego wiersza — to ograniczenie
-kontekstu długości 2--6 tokenów.
-\item Polski jest trudniejszy dla n-gramów niż angielski: przy podobnej liczbie tokenów ma 2,7$\times$ większy
-słownik, wyższą perplexity i~więcej kopiowania przy MLE.
+\item Większe $n$ = tekst bardziej poprawny, ale mniej oryginalny. $n=3$ brzmi poprawnie; MLE z $n\ge3$ zaczyna
+przepisywać książkę.
+\item MLE ma nieskończoną perplexity, Laplace psuje model, \textbf{Kneser-Ney jest najlepszy}.
+\item \textbf{Najlepszy kompromis: Kneser-Ney, $n=3$, losowanie top-$k$ ($k\approx10$–$50$)} — tekst lokalnie
+poprawny i prawie nic nie jest skopiowane.
+\item Poezja: żaden model nie trzyma rymu ani sensu całego wiersza — widzi tylko 2–6 poprzednich tokenów.
 \end{itemize}
 
 \end{document}
