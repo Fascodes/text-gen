@@ -1,6 +1,6 @@
 # Laboratorium 5 — generowanie tekstu modelami n-gramowymi
 
-Przetwarzanie Języka Naturalnego, poziom **5.0**. Autorzy: *Nazwisko Imię, Nazwisko Imię* (uzupełnić).
+Przetwarzanie Języka Naturalnego, poziom **5.0**. Autorzy: Marcel Mik, Łukasz Marcin.
 
 Pełne sprawozdanie z opisem algorytmów: [`sprawozdanie.pdf`](sprawozdanie.pdf).
 
